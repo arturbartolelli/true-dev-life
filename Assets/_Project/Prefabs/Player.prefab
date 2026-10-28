@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 2292695676567007744}
   - component: {fileID: 4227006626131222094}
   - component: {fileID: 7518283208958523398}
+  - component: {fileID: 5590400828170046597}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -216,3 +217,15 @@ MonoBehaviour:
   groundLayers:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &5590400828170046597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6472461943930902279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ef30ec8207eff24f80b25c0d23e483e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TrueDevLife::TrueDevLife.Player.PlayerDeath
