@@ -3525,15 +3525,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5511723699647722877, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
       propertyPath: m_text
-      value: y = 10
+      value: y = x * 2
       objectReference: {fileID: 0}
     - target: {fileID: 6814858815733742315, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
       propertyPath: line
-      value: y = 10
+      value: y = x * 2
       objectReference: {fileID: 0}
     - target: {fileID: 8505579445782983110, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
       propertyPath: m_Name
-      value: Block y = 10
+      value: Block y = x * 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3847,6 +3847,10 @@ PrefabInstance:
     - target: {fileID: 705628527832710294, guid: 610a3eceb6659f6fd494cb55d5fdbdae, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 854659723481327635, guid: 610a3eceb6659f6fd494cb55d5fdbdae, type: 3}
+      propertyPath: patrolRange
+      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
