@@ -36,6 +36,7 @@ namespace TrueDevLife.Player
 
         Rigidbody2D body;
         SpriteRenderer spriteRenderer;
+        Animator animator;
         InputAction moveAction;
         InputAction jumpAction;
         ContactFilter2D groundFilter;
@@ -62,6 +63,7 @@ namespace TrueDevLife.Player
             body = GetComponent<Rigidbody2D>();
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
             baseGravityScale = body.gravityScale;
+            animator = GetComponentInChildren<Animator>();
 
             moveAction = InputSystem.actions.FindAction("Player/Move", throwIfNotFound: true);
             jumpAction = InputSystem.actions.FindAction("Player/Jump", throwIfNotFound: true);
@@ -94,12 +96,18 @@ namespace TrueDevLife.Player
 
         void OnJumpCanceled(InputAction.CallbackContext _) => jumpCutRequested = true;
 
-        void Update()
-        {
-            moveInput = moveAction.ReadValue<Vector2>().x;
-            jumpBufferTimer -= Time.deltaTime;
-            UpdateFacing();
-        }
+void Update()
+{
+    moveInput = moveAction.ReadValue<Vector2>().x;
+    jumpBufferTimer -= Time.deltaTime;
+    UpdateFacing();
+
+    if (animator != null)
+{
+    animator.SetBool("isRunning", Mathf.Abs(moveInput) > 0.01f);
+    animator.SetBool("isGrounded", IsGrounded);
+}
+}
 
         void FixedUpdate()
         {
