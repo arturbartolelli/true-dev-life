@@ -168,7 +168,7 @@ namespace TrueDevLife.UI
         TextMeshProUGUI Text(Transform parent, string value, float size, Color color, TextAlignmentOptions alignment, Vector2? min = null, Vector2? max = null, Vector2? offsetMin = null, Vector2? offsetMax = null)
         {
             var go = new GameObject("Text"); go.transform.SetParent(parent, false);
-            var text = go.AddComponent<TextMeshProUGUI>(); text.text = value; text.fontSize = size; text.color = color; text.alignment = alignment; text.enableWordWrapping = false;
+            var text = go.AddComponent<TextMeshProUGUI>(); text.text = value; text.fontSize = size; text.color = color; text.alignment = alignment;
             if (min.HasValue) Anchor(text.rectTransform, min.Value, max.Value, offsetMin.Value, offsetMax.Value);
             return text;
         }
