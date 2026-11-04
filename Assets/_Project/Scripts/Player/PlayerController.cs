@@ -103,7 +103,10 @@ void Update()
     UpdateFacing();
 
     if (animator != null)
-        animator.SetBool("isRunning", Mathf.Abs(moveInput) > 0.01f);
+{
+    animator.SetBool("isRunning", Mathf.Abs(moveInput) > 0.01f);
+    animator.SetBool("isGrounded", IsGrounded);
+}
 }
 
         void FixedUpdate()

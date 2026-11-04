@@ -463,6 +463,14 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 6093723476697174444, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6093723476697174444, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6349751168538968449, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -3674,6 +3682,14 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 6093723476697174444, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6093723476697174444, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6349751168538968449, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -3770,6 +3786,14 @@ PrefabInstance:
     - target: {fileID: 5511723699647722877, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 6093723476697174444, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6093723476697174444, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6349751168538968449, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
       propertyPath: m_Sprite
