@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6432f8b5c9bf42344b3bdc8978d4a369, type: 3}
+  m_Name: 01_Prologo
+  m_EditorClassIdentifier: TrueDevLife::TrueDevLife.Narrative.Dialogue
+  lines:
+  - speaker: {fileID: 11400000, guid: 75f77117278deef48ae7f6b8decc40af, type: 2}
+    text: "Bem-vindo \xE0 UNIFOR, jovem. Aqui come\xE7a a jornada... ou o burnout. Depende do quanto voc\xEA gosta de caf\xE9."
+  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+    text: Valeu... acho.
+  - speaker: {fileID: 11400000, guid: 75f77117278deef48ae7f6b8decc40af, type: 2}
+    text: "Siga em frente. O laborat\xF3rio t\xE1 cheio de gente que tamb\xE9m achava que ia mudar o mundo."
+  - speaker: {fileID: 11400000, guid: d4cb2f44bf216e1448c56fccc7cde460, type: 2}
+    text: "Olha s\xF3, novo recruta. Aqui voc\xEA vai coletar peda\xE7os de c\xF3digo, montar na ordem certa e torcer pra n\xE3o dar Runtime Error."
+  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+    text: Tipo... aprender programando?
+  - speaker: {fileID: 11400000, guid: d4cb2f44bf216e1448c56fccc7cde460, type: 2}
+    text: Exato. Se completar as fases, vira Dev de verdade. Se falhar... bem, a gente reinicia. Sempre reinicia.
+  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+    text: Beleza. Bora.
