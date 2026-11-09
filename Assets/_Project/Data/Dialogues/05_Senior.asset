@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6432f8b5c9bf42344b3bdc8978d4a369, type: 3}
+  m_Name: 05_Senior
+  m_EditorClassIdentifier: TrueDevLife::TrueDevLife.Narrative.Dialogue
+  lines:
+  - speaker: {fileID: 11400000, guid: ef5020d40edb70549b3742138fc6664e, type: 2}
+    text: "S\xEAnior! Agora voc\xEA ganha mais atribui\xE7\xF5es, mais reuni\xF5es e... um pastel com caldo de cana."
+  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+    text: "\xC9 o \xE1pice da carreira?"
+  - speaker: {fileID: 11400000, guid: ef5020d40edb70549b3742138fc6664e, type: 2}
+    text: No Brasil? Basicamente. Come antes que esfrie.
+  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+    text: "Pelo menos o pastel \xE9 de verdade."

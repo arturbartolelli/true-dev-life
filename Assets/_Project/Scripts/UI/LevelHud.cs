@@ -30,13 +30,26 @@ namespace TrueDevLife.UI
         readonly List<TextMeshProUGUI> codeLines = new();
         bool paused;
 
+        // RuntimeInitializeOnLoadMethod roda uma vez só, na primeira cena do jogo. Para o HUD aparecer
+        // também nas fases carregadas depois (menu -> fase, fase -> fase), escuta cada carregamento de cena.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Install()
+        {
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded -= OnSceneLoaded;
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += OnSceneLoaded;
+            InstallIn(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+        }
+
+        static void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode) =>
+            InstallIn(scene);
+
+        static void InstallIn(UnityEngine.SceneManagement.Scene scene)
         {
             if (FindFirstObjectByType<LevelTimer>() == null || FindFirstObjectByType<LevelHud>() != null)
                 return;
 
             var root = new GameObject("Level HUD");
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root, scene);
             root.AddComponent<LevelHud>();
         }
 
