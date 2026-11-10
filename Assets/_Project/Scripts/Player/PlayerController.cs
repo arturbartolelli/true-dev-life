@@ -54,9 +54,14 @@ namespace TrueDevLife.Player
         public float MoveInput => moveInput;
 
         /// <summary>
-        /// Multiplicador da desaceleração no chão. O piso escorregadio (Sprint 3) reduz este valor.
+        /// Multiplicador da desaceleração no chão. O piso escorregadio (SlipperyFloor) reduz este valor.
         /// </summary>
         public float GroundDecelerationMultiplier { get; set; } = 1f;
+
+        /// <summary>
+        /// Multiplicador da aceleração no chão. O piso escorregadio (SlipperyFloor) reduz este valor.
+        /// </summary>
+        public float GroundAccelerationMultiplier { get; set; } = 1f;
 
         void Awake()
         {
@@ -141,8 +146,8 @@ void Update()
             float rate = accelerating ? acceleration : deceleration;
             if (!IsGrounded)
                 rate *= airControl;
-            else if (!accelerating)
-                rate *= GroundDecelerationMultiplier;
+            else
+                rate *= accelerating ? GroundAccelerationMultiplier : GroundDecelerationMultiplier;
 
             velocity.x = Mathf.MoveTowards(velocity.x, targetSpeed, rate * Time.fixedDeltaTime);
             body.linearVelocity = velocity;
