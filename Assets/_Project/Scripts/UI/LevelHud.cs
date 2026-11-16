@@ -24,6 +24,7 @@ namespace TrueDevLife.UI
 
         Canvas canvas;
         GameObject pauseOverlay;
+        GameObject codePanel;
         TextMeshProUGUI timerLabel;
         TextMeshProUGUI bonusLabel;
         TextMeshProUGUI counterLabel;
@@ -74,6 +75,11 @@ namespace TrueDevLife.UI
                 code.BlockCollected += OnBlockCollected;
                 BuildCodePanel(code.Sequence.LineCount);
             }
+            else
+            {
+                // Fase sem código (corrida final): só o temporizador fica na tela.
+                codePanel.SetActive(false);
+            }
             RefreshTimer();
             RefreshCounter();
         }
@@ -118,7 +124,7 @@ namespace TrueDevLife.UI
 
         void BuildHud()
         {
-            var codePanel = Panel("Código", new Vector2(0, 1), new Vector2(0, 1), new Vector2(32, -32), new Vector2(430, -250));
+            codePanel = Panel("Código", new Vector2(0, 1), new Vector2(0, 1), new Vector2(32, -32), new Vector2(430, -250));
             counterLabel = Text(codePanel.transform, "0 / 0", 30, Color.white, TextAlignmentOptions.Center);
             Anchor(counterLabel.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-170, -72), new Vector2(-24, -30));
 
