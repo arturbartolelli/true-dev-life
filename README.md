@@ -2,6 +2,8 @@
 
 Jogo de plataforma 2D com puzzles de código Python, desenvolvido na Unity.
 
+Implementação de menus, áudio e acessibilidade das sprints 3 e 4: veja [como abrir, incorporar na branch e testar](Docs/SPRINTS_3_4_IMPLEMENTACAO.md). A seleção integrada e as atribuições estão em [Áudio e licenças](Docs/AUDIO_E_LICENCAS.md).
+
 > Conteúdo extraído do [GDD True Dev Life](https://docs.google.com/document/d/1GYnrbZNTwGzqbQKNyCV5lkvePDzJQ_p-qtW1G5HDJlE/edit) (Google Docs).
 
 ## Integrantes

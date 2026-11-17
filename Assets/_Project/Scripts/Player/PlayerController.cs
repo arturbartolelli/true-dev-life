@@ -1,5 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TrueDevLife.Audio;
+using TrueDevLife.Core;
+using TrueDevLife.UI;
 
 namespace TrueDevLife.Player
 {
@@ -95,6 +98,7 @@ namespace TrueDevLife.Player
 
         void OnJumpPerformed(InputAction.CallbackContext _)
         {
+            if (GameMenus.BlocksGameplay || Time.timeScale <= 0f || GameInput.IsSuppressed || LevelFlow.IsTransitioning) return;
             jumpBufferTimer = jumpBufferTime;
             jumpCutRequested = false;
         }
@@ -103,6 +107,11 @@ namespace TrueDevLife.Player
 
 void Update()
 {
+    if (GameMenus.BlocksGameplay || GameInput.IsSuppressed || LevelFlow.IsTransitioning)
+    {
+        moveInput = 0f; jumpBufferTimer = 0f; jumpCutRequested = false;
+        return;
+    }
     moveInput = moveAction.ReadValue<Vector2>().x;
     jumpBufferTimer -= Time.deltaTime;
     UpdateFacing();
@@ -163,6 +172,7 @@ void Update()
                 body.linearVelocity = velocity;
 
                 isJumping = true;
+                GameAudio.Play(SoundCue.Jump, .3f);
                 jumpBufferTimer = 0f;
                 coyoteTimer = 0f;
             }

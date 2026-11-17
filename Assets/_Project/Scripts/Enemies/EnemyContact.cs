@@ -2,6 +2,7 @@ using System;
 using TrueDevLife.Core;
 using TrueDevLife.Player;
 using UnityEngine;
+using TrueDevLife.Audio;
 
 namespace TrueDevLife.Enemies
 {
@@ -28,7 +29,7 @@ namespace TrueDevLife.Enemies
 
         void OnTriggerEnter2D(Collider2D other)
         {
-            if (IsDefeated || !other.CompareTag("Player")) return;
+            if (IsDefeated || LevelFlow.IsTransitioning || !other.CompareTag("Player")) return;
 
             var playerBody = other.attachedRigidbody;
             float playerVelocityY = playerBody != null ? playerBody.linearVelocity.y : 0f;
@@ -47,6 +48,8 @@ namespace TrueDevLife.Enemies
         void Defeat(Rigidbody2D playerBody)
         {
             IsDefeated = true;
+            LevelStatistics.RecordEnemy();
+            GameAudio.Play(SoundCue.Stomp, .8f);
 
             if (playerBody != null)
             {

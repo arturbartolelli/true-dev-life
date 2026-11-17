@@ -1,9 +1,11 @@
 using System;
+using TrueDevLife.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace TrueDevLife.Core
 {
+    public enum RestartReason { Manual, Damage, Timeout }
     /// <summary>
     /// Ponto único para reiniciar e concluir fases.
     /// Dano, queda no vazio, fim do tempo e o botão "Reiniciar fase" da pausa chamam RestartLevel().
@@ -16,7 +18,7 @@ namespace TrueDevLife.Core
         /// <summary>Disparado logo antes de carregar a próxima cena (gancho para a tela de fase concluída).</summary>
         public static event Action LevelCompleted;
 
-        static bool isTransitioning;
+        public static bool IsTransitioning { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
@@ -24,20 +26,23 @@ namespace TrueDevLife.Core
             // Necessário com "Enter Play Mode Options" sem domain reload.
             Restarting = null;
             LevelCompleted = null;
-            isTransitioning = false;
+            IsTransitioning = false;
             SceneManager.sceneLoaded -= OnSceneLoaded;
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
-        static void OnSceneLoaded(Scene scene, LoadSceneMode mode) => isTransitioning = false;
+        static void OnSceneLoaded(Scene scene, LoadSceneMode mode) => IsTransitioning = false;
 
-        public static void RestartLevel()
+        public static void RestartLevel() => RestartLevel(RestartReason.Manual);
+
+        public static void RestartLevel(RestartReason reason)
         {
-            if (isTransitioning) return;
-            isTransitioning = true;
+            if (IsTransitioning) return;
+            IsTransitioning = true;
 
             Restarting?.Invoke();
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            int current = SceneManager.GetActiveScene().buildIndex;
+            GameMenus.Ensure().ShowRestart(reason, () => Load(current));
         }
 
         /// <summary>
@@ -45,14 +50,24 @@ namespace TrueDevLife.Core
         /// </summary>
         public static void CompleteLevel()
         {
-            if (isTransitioning) return;
-            isTransitioning = true;
+            if (IsTransitioning) return;
+            IsTransitioning = true;
 
             LevelCompleted?.Invoke();
             int next = SceneManager.GetActiveScene().buildIndex + 1;
             if (next >= SceneManager.sceneCountInBuildSettings)
                 next = 0;
-            SceneManager.LoadScene(next);
+            if (SceneManager.GetActiveScene().name.StartsWith("Level", StringComparison.Ordinal))
+                GameMenus.Ensure().ShowResults(LevelTimer.Current?.TimeRemaining ?? 0f,
+                    LevelStatistics.EnemiesDefeated, () => Load(next));
+            else Load(next);
+        }
+
+        static void Load(int index)
+        {
+            Time.timeScale = 1f;
+            GameInput.SuppressThisFrame();
+            SceneManager.LoadScene(index);
         }
     }
 }

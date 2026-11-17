@@ -1,6 +1,7 @@
 using TrueDevLife.Code;
 using TrueDevLife.Core;
 using UnityEngine;
+using TrueDevLife.Audio;
 
 namespace TrueDevLife.Level
 {
@@ -43,7 +44,9 @@ namespace TrueDevLife.Level
 
         public void Open()
         {
+            if (IsOpen) return;
             IsOpen = true;
+            GameAudio.Play(SoundCue.Portal, .8f);
             RefreshVisual();
         }
 

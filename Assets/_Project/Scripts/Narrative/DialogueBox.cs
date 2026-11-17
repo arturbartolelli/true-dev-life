@@ -3,6 +3,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using TrueDevLife.Core;
+using TrueDevLife.Audio;
+using TrueDevLife.UI;
 
 namespace TrueDevLife.Narrative
 {
@@ -14,9 +17,9 @@ namespace TrueDevLife.Narrative
     /// </summary>
     public sealed class DialogueBox : MonoBehaviour
     {
-        static readonly Color PanelColor = new(0.03f, 0.08f, 0.20f, 0.94f);
-        static readonly Color PortraitFrameColor = new(0.04f, 0.16f, 0.38f, 1f);
-        static readonly Color NameColor = new(0.05f, 0.90f, 1f, 1f);
+        static Color PanelColor => GameSettings.HighContrast ? new Color(.005f,.009f,.025f,1f) : new Color(.03f,.08f,.20f,.94f);
+        static Color PortraitFrameColor => UiKit.Blue;
+        static Color NameColor => UiKit.Cyan;
 
         const float PortraitSize = 230f;
         const float TextLeftWithPortrait = 300f;
@@ -55,6 +58,7 @@ namespace TrueDevLife.Narrative
         AudioSource audioSource;
         InputAction submitAction;
         InputAction jumpAction;
+        Button skipButton;
 
         public static DialogueBox Create(Transform parent = null)
         {
@@ -65,11 +69,14 @@ namespace TrueDevLife.Narrative
 
         void Awake()
         {
+            GameSettings.Initialize();
+            GameInput.Initialize();
+            TextSpeedMultiplier = GameSettings.TextSpeed;
             BuildUi();
             audioSource = gameObject.AddComponent<AudioSource>();
             audioSource.playOnAwake = false;
 
-            submitAction = InputSystem.actions?.FindAction("UI/Submit");
+            submitAction = GameInput.Advance;
             jumpAction = InputSystem.actions?.FindAction("Player/Jump");
 
             box.SetActive(false);
@@ -77,12 +84,16 @@ namespace TrueDevLife.Narrative
 
         void OnEnable()
         {
+            GameSettings.Changed += RefreshPreferences;
+            GameInput.BindingsChanged += RefreshPreferences;
             if (submitAction != null) submitAction.performed += OnAdvancePressed;
             if (jumpAction != null) jumpAction.performed += OnAdvancePressed;
         }
 
         void OnDisable()
         {
+            GameSettings.Changed -= RefreshPreferences;
+            GameInput.BindingsChanged -= RefreshPreferences;
             if (submitAction != null) submitAction.performed -= OnAdvancePressed;
             if (jumpAction != null) jumpAction.performed -= OnAdvancePressed;
         }
@@ -125,15 +136,24 @@ namespace TrueDevLife.Narrative
         /// <summary>Fecha o diálogo inteiro (gancho para a opção de pular diálogos).</summary>
         public void Skip()
         {
-            if (IsPlaying) Finish();
+            if (IsPlaying && GameSettings.AllowDialogueSkip && !GameMenus.BlocksGameplay)
+            {
+                GameAudio.Play(SoundCue.Back, .5f);
+                GameInput.SuppressThisFrame();
+                Finish();
+            }
         }
 
         void Update()
         {
-            if (!IsPlaying) return;
+            if (!IsPlaying || GameMenus.BlocksGameplay || GameInput.IsSuppressed) return;
+
+            if (GameSettings.AllowDialogueSkip && Time.unscaledTime >= inputBlockedUntil &&
+                GameInput.Skip.WasPressedThisFrame()) { Skip(); return; }
 
             // unscaledDeltaTime: o texto continua aparecendo mesmo se algo deixar o Time.timeScale em 0.
-            int revealed = typewriter.Tick(Time.unscaledDeltaTime, charactersPerSecond * TextSpeedMultiplier);
+            int revealed = GameSettings.InstantText ? 0 :
+                typewriter.Tick(Time.unscaledDeltaTime, charactersPerSecond * TextSpeedMultiplier);
             if (revealed > 0)
             {
                 RefreshText();
@@ -144,7 +164,8 @@ namespace TrueDevLife.Narrative
         void OnAdvancePressed(InputAction.CallbackContext _)
         {
             // Uma tecla ligada às duas ações não pode avançar duas falas no mesmo frame.
-            if (Time.unscaledTime < inputBlockedUntil || Time.frameCount == lastAdvanceFrame) return;
+            if (GameMenus.BlocksGameplay || GameInput.IsSuppressed || !IsPlaying ||
+                Time.unscaledTime < inputBlockedUntil || Time.frameCount == lastAdvanceFrame) return;
             lastAdvanceFrame = Time.frameCount;
             Advance();
         }
@@ -167,6 +188,7 @@ namespace TrueDevLife.Narrative
             textLabel.text = line.Text ?? string.Empty;
             textLabel.ForceMeshUpdate();
             typewriter.Start(textLabel.textInfo.characterCount);
+            if (GameSettings.InstantText) typewriter.Complete();
             charactersSinceBeep = 0;
             RefreshText();
         }
@@ -175,16 +197,37 @@ namespace TrueDevLife.Narrative
         {
             textLabel.maxVisibleCharacters = typewriter.VisibleCharacters;
             continueHint.enabled = typewriter.IsComplete;
+            continueHint.text = "> " + GameInput.Display(GameInput.Advance);
+        }
+
+        void RefreshPreferences()
+        {
+            TextSpeedMultiplier = GameSettings.TextSpeed;
+            if (box != null) box.GetComponent<Image>().color = GameSettings.ColorblindPalette ? UiKit.PanelColor : PanelColor;
+            if (portraitFrame != null) portraitFrame.GetComponent<Image>().color = PortraitFrameColor;
+            if (nameLabel != null) nameLabel.color = NameColor;
+            if (continueHint != null) continueHint.color = NameColor;
+            if (GameSettings.InstantText && IsPlaying && !typewriter.IsComplete) typewriter.Complete();
+            if (skipButton != null)
+            {
+                skipButton.gameObject.SetActive(GameSettings.AllowDialogueSkip);
+                skipButton.GetComponentInChildren<TextMeshProUGUI>().text = "PULAR [" + GameInput.Display(GameInput.Skip) + "]";
+            }
+            if (continueHint != null) RefreshText();
         }
 
         void PlayBeep(int revealed)
         {
-            if (BeepClip == null) return;
-
+            if (!GameSettings.DialogueBeeps) return;
             charactersSinceBeep += revealed;
             if (charactersSinceBeep < beepEvery) return;
             charactersSinceBeep = 0;
-            audioSource.PlayOneShot(BeepClip);
+            if (BeepClip != null)
+            {
+                audioSource.volume = GameSettings.EffectsVolume * .25f;
+                audioSource.PlayOneShot(BeepClip);
+            }
+            else GameAudio.Play(SoundCue.Dialogue, .17f, audioSource.pitch);
         }
 
         void Finish()
@@ -203,6 +246,9 @@ namespace TrueDevLife.Narrative
             var scaler = canvas.gameObject.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.matchWidthOrHeight = .5f;
+            canvas.gameObject.AddComponent<GraphicRaycaster>();
+            UiKit.EnsureEvents();
 
             box = new GameObject("Caixa");
             box.transform.SetParent(canvas.transform, false);
@@ -235,7 +281,9 @@ namespace TrueDevLife.Narrative
             textLabel.fontSizeMin = 26;
 
             continueHint = Text(box.transform, "ENTER >", 24, NameColor, TextAlignmentOptions.BottomRight);
-            Anchor(continueHint.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-220, 14), new Vector2(-28, 50));
+            Anchor(continueHint.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-260, 14), new Vector2(-28, 50));
+            skipButton = UiKit.Button(box.transform, "PULAR DIÁLOGO", 300, 238, 315, 42, Skip);
+            RefreshPreferences();
         }
 
         static TextMeshProUGUI Text(Transform parent, string value, float size, Color color, TextAlignmentOptions alignment)
@@ -244,8 +292,10 @@ namespace TrueDevLife.Narrative
             text.transform.SetParent(parent, false);
             text.text = value;
             text.fontSize = size;
+            text.font = ReadableFont.Asset;
             text.color = color;
             text.alignment = alignment;
+            text.raycastTarget = false;
             return text;
         }
 
