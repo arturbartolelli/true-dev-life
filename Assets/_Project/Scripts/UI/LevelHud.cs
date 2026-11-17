@@ -147,6 +147,14 @@ namespace TrueDevLife.UI
                 Anchor(line.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(48, -125 - i * 36), new Vector2(390, -95 - i * 36));
                 codeLines.Add(line);
             }
+
+            // O título "CÓDIGO" e o contador ficam presos à borda do painel, logo abaixo das linhas.
+            // Com mais de 4 linhas (níveis 3 a 5), a borda desce para os dois não ficarem por cima do código.
+            float lastLineBottom = 125 + (count - 1) * 36;
+            var panelRect = codePanel.GetComponent<RectTransform>();
+            if (lastLineBottom + 17 > -panelRect.offsetMax.y)
+                panelRect.offsetMax = new Vector2(panelRect.offsetMax.x, -(lastLineBottom + 17));
+
             RefreshCounter();
         }
 
