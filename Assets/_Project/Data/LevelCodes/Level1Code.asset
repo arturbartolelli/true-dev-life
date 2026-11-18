@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Level1Code
   m_EditorClassIdentifier: TrueDevLife::TrueDevLife.Code.LevelCode
   lines:
-  - 'x = 5'
-  - 'y = x * 2'
-  - 'print(x + y)'
+  - x = 5
+  - y = x * 2
+  - print(x+y)
