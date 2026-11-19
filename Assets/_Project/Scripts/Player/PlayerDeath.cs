@@ -13,9 +13,9 @@ namespace TrueDevLife.Player
 
         public void Kill()
         {
-            if (IsDead) return;
+            if (IsDead || LevelFlow.IsTransitioning) return;
             IsDead = true;
-            LevelFlow.RestartLevel();
+            LevelFlow.RestartLevel(RestartReason.Damage);
         }
     }
 }

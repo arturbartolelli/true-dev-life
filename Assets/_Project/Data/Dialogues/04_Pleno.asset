@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6432f8b5c9bf42344b3bdc8978d4a369, type: 3}
+  m_Name: 04_Pleno
+  m_EditorClassIdentifier: TrueDevLife::TrueDevLife.Narrative.Dialogue
+  lines:
+  - speaker: {fileID: 11400000, guid: 4f8dd30bf0659c842a7095c0b6765825, type: 2}
+    text: "Subiu pra Pleno! Parab\xE9ns. Agora voc\xEA recebe... um Sonho de Valsa."
+  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+    text: "S\xF3 isso?"
+  - speaker: {fileID: 11400000, guid: 4f8dd30bf0659c842a7095c0b6765825, type: 2}
+    text: "\xC9 o benef\xEDcio mais doce que a gente conseguiu aprovar. Aproveita."
+  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+    text: ...Valeu pelo chocolate.

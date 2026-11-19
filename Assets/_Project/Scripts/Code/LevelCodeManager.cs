@@ -1,5 +1,7 @@
 using System;
 using UnityEngine;
+using TrueDevLife.Audio;
+using TrueDevLife.Core;
 
 namespace TrueDevLife.Code
 {
@@ -42,6 +44,7 @@ namespace TrueDevLife.Code
         /// <returns>true se o bloco entrou no código e deve sumir do cenário.</returns>
         public bool Collect(string line)
         {
+            if (LevelFlow.IsTransitioning) return false;
             bool wasBroken = Sequence.IsBroken;
             int index = Sequence.Collected.Count;
 
@@ -50,6 +53,7 @@ namespace TrueDevLife.Code
                 return false;
 
             BlockCollected?.Invoke(index, line, result == CollectResult.Correct);
+            GameAudio.Play(result == CollectResult.Correct ? SoundCue.Collect : SoundCue.Error, .7f);
 
             if (!wasBroken && Sequence.IsBroken)
                 CodeBroken?.Invoke();

@@ -57,7 +57,7 @@ namespace TrueDevLife.Core
 
             TimeUp?.Invoke();
             if (restartOnTimeUp)
-                LevelFlow.RestartLevel();
+                LevelFlow.RestartLevel(RestartReason.Timeout);
         }
 
         public void AddTime(float seconds)

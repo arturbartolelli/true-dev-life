@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d34878601e4e4f64993db3eb31b1ec1e, type: 3}
+  m_Name: Guarda
+  m_EditorClassIdentifier: TrueDevLife::TrueDevLife.Narrative.DialogueCharacter
+  displayName: Guarda
+  portrait: {fileID: 0}
+  beepPitch: 0.8
