@@ -13,6 +13,7 @@ namespace TrueDevLife.Core
         public static InputAction Pause => Menu?.FindAction("Pause");
         public static InputAction Advance => Menu?.FindAction("Advance");
         public static InputAction Skip => Menu?.FindAction("Skip");
+        public static InputAction CinematicContinue => Menu?.FindAction("CinematicContinue");
         static int blockedThroughFrame = -1;
         public static bool IsSuppressed => Time.frameCount <= blockedThroughFrame;
 
@@ -36,6 +37,10 @@ namespace TrueDevLife.Core
             advance.AddBinding("<Keyboard>/enter"); advance.AddBinding("<Gamepad>/buttonSouth");
             var skip = Menu.AddAction("Skip", InputActionType.Button);
             skip.AddBinding("<Keyboard>/tab"); skip.AddBinding("<Gamepad>/buttonNorth");
+            var cinematicContinue = Menu.AddAction("CinematicContinue", InputActionType.Button);
+            cinematicContinue.AddBinding("<Keyboard>/space");
+            cinematicContinue.AddBinding("<Mouse>/leftButton");
+            cinematicContinue.AddBinding("<Touchscreen>/primaryTouch/press");
             try
             {
                 string player = PlayerPrefs.GetString(PlayerKey, "");

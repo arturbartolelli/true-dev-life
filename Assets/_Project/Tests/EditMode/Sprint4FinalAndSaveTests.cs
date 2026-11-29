@@ -7,46 +7,22 @@ namespace TrueDevLife.Tests
 {
     public class FinalRunRaceTests
     {
-        [Test]
-        public void ReachingCardFirst_IsBadEnding()
+        [TestCase(Ending.Office, Ending.Farm)]
+        [TestCase(Ending.Farm, Ending.Office)]
+        public void FirstPortalDeterminesTheEnding(Ending first, Ending second)
         {
-            var race = new FinalRunRace();
-            Assert.IsTrue(race.ReachWorkCard());
-            Assert.AreEqual(Ending.Bad, race.Result);
+            var choice = new FinalRunRace();
+            Assert.IsTrue(choice.Choose(first));
+            Assert.IsFalse(choice.Choose(second));
+            Assert.AreEqual(first, choice.Result);
         }
 
         [Test]
-        public void TimeUpFirst_IsGoodEnding()
+        public void NoPortalLeavesTheEndingUndecided()
         {
-            var race = new FinalRunRace();
-            Assert.IsTrue(race.RunOutOfTime());
-            Assert.AreEqual(Ending.Good, race.Result);
-        }
-
-        [Test]
-        public void TimeUpAfterReachingCard_DoesNotChangeEnding()
-        {
-            var race = new FinalRunRace();
-            race.ReachWorkCard();
-            Assert.IsFalse(race.RunOutOfTime());
-            Assert.AreEqual(Ending.Bad, race.Result);
-        }
-
-        [Test]
-        public void ReachingCardAfterTimeUp_DoesNotChangeEnding()
-        {
-            var race = new FinalRunRace();
-            race.RunOutOfTime();
-            Assert.IsFalse(race.ReachWorkCard());
-            Assert.AreEqual(Ending.Good, race.Result);
-        }
-
-        [Test]
-        public void NewRace_IsUndecided()
-        {
-            var race = new FinalRunRace();
-            Assert.IsFalse(race.IsDecided);
-            Assert.AreEqual(Ending.None, race.Result);
+            var choice = new FinalRunRace();
+            Assert.IsFalse(choice.Choose(Ending.None));
+            Assert.AreEqual(Ending.None, choice.Result);
         }
     }
 

@@ -42,7 +42,7 @@ for config in list(assets.rglob('*.asmdef')) + [ROOT / 'Packages/manifest.json',
             errors.append(str(config.relative_to(ROOT)) + ': ' + str(error))
 
 expected = ['MainMenu', 'Story_Prologo', 'Level1', 'Story_Estagio', 'Level2', 'Story_Junior',
-            'Level3', 'Story_Pleno', 'Level4', 'Story_Senior', 'Level5', 'FinalRun', 'EndingBad', 'EndingGood', 'Credits']
+            'Level3', 'Story_Pleno', 'Level4', 'Story_Senior', 'Level5', 'Story_Escolha', 'FinalRun', 'EndingBad', 'EndingGood', 'Credits']
 build = (ROOT / 'ProjectSettings/EditorBuildSettings.asset').read_text()
 scenes = re.findall(r'path: (Assets/[^\n]+\.unity)\s+guid: ([0-9a-f]+)', build)
 require([Path(p).stem for p, _ in scenes] == expected, 'Ordem das cenas diferente da campanha esperada.')

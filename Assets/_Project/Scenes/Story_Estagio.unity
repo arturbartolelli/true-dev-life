@@ -389,9 +389,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24fd39e216565b741ba646cdda42bd46, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TrueDevLife::TrueDevLife.Narrative.NarrativeScreen
-  dialogue: {fileID: 11400000, guid: 4c8acc4bed492774e8201d802f85c687, type: 2}
+  backdrop: {fileID: 21300000, guid: 493a7554a6924669861bd6e44cdd1fdc, type: 3}
+  farmThought: {fileID: 0}
+  title: Estágio · Redes
+  caption: Passei do laboratório para o estágio. Agora eu preciso fazer a rede funcionar.
   nextScene: 
-  beep: {fileID: 0}
 --- !u!4 &1806995745
 Transform:
   m_ObjectHideFlags: 0

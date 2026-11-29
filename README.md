@@ -42,7 +42,7 @@ Implementação de menus, áudio e acessibilidade das sprints 3 e 4: veja [como 
 
 O jogo é estruturado inicialmente em **cinco níveis**, representando a evolução profissional do protagonista. Conforme progride, os códigos tornam-se mais complexos, novos obstáculos e inimigos são introduzidos e tanto o personagem quanto os cenários evoluem visualmente, acompanhando simbolicamente o aumento de sua senioridade como desenvolvedor.
 
-Além da proposta educacional, o jogo utiliza humor relacionado à vida acadêmica e ao mercado de tecnologia. Ao final da jornada, uma corrida de poucos segundos até uma carteira de trabalho decide, em tom de comédia, entre dois finais. Se chegar a tempo, o protagonista recebe o bad ending: aceita uma proposta de contratação **PJ no valor de R$ 2.000**, acompanhada de cláusulas e "benefícios" questionáveis. Se não chegar, recebe o good ending e alcança seu verdadeiro triunfo: abandonar a carreira de desenvolvimento, tornar-se fazendeiro e viver feliz em sua fazenda.
+Além da proposta educacional, o jogo utiliza humor relacionado à vida acadêmica e ao mercado de tecnologia. Ao final da jornada, dois portais apresentam a escolha entre um emprego CLT no escritório e uma vida na fazenda.
 
 ### Visão Artística
 
@@ -70,7 +70,7 @@ print(x + y)
 
 Os blocos `x = 5`, `y = 10` e `print(x + y)` poderiam estar separados pelo cenário. Em níveis posteriores, seriam introduzidas estruturas mais complexas, como condicionais, laços, funções e estruturas de dados.
 
-Cada fase tem um tempo limite, exibido no temporizador. Se o tempo acabar, a fase é reiniciada. Não há barra de vida: assim como em Super Mario, qualquer dano — de um inimigo ou de um obstáculo — faz a fase recomeçar do início, com o relógio reiniciado. Em compensação, o jogador pode derrotar inimigos pulando sobre a cabeça deles, e cada inimigo derrotado concede 10 segundos extras no temporizador.
+Cada uma das cinco fases principais tem um tempo limite, exibido no temporizador. Se o tempo acabar, a fase é reiniciada. Não há barra de vida: assim como em Super Mario, qualquer dano — de um inimigo ou de um obstáculo — faz a fase recomeçar do início, com o relógio reiniciado. Em compensação, o jogador pode derrotar inimigos pulando sobre a cabeça deles, e cada inimigo derrotado concede 10 segundos extras no temporizador.
 
 ### Objetivos e Progressão
 
@@ -110,16 +110,18 @@ A cada nível, seu conhecimento e sua senioridade aumentam. Entretanto, essa evo
 
 Outros personagens poderão aparecer ao longo da jornada, como professores, colegas, recrutadores ou figuras caricatas do mercado de desenvolvimento, servindo tanto como elementos narrativos quanto como fontes de desafios e humor.
 
-Entre as fases, pequenas telas narrativas apresentam diálogos curtos entre o protagonista e esses personagens. Essas cenas fazem a transição entre os níveis, contextualizam a nova etapa da carreira — como a primeira entrevista de estágio ou a promoção para júnior — e reforçam o humor do jogo, sem interromper por muito tempo o ritmo da jogabilidade.
+Entre as fases, vinhetas animadas apresentam a próxima etapa da carreira. Cada vinheta avança após 10 segundos ou quando o jogador interage.
 
 ### Fase Final e Finais
 
-Na fase final, depois de receber a tão sonhada proposta de emprego, o protagonista enfrenta o desafio final: uma carteira de trabalho aparece no fim de um corredor em linha reta, e o jogador tem apenas alguns segundos para alcançá-la. Não há inimigos, obstáculos ou fragmentos de código — apenas uma corrida contra o relógio. Diferentemente das outras fases, aqui o fim do tempo não reinicia a fase. A ironia é proposital: depois de cinco níveis de desafios, o futuro do protagonista se resume a chegar ou não à carteira de trabalho a tempo. O resultado define um dos dois finais, ambos em tom de comédia, e inverte a lógica tradicional dos jogos — "falhar" no último desafio é justamente o que garante o final feliz:
+Na fase final, o protagonista encontra dois portais no corredor. A prévia em cada portal mostra o destino. A escolha fica a cargo do jogador, sem limite de tempo.
 
-| Final | Condição | Resultado |
-|---|---|---|
-| **Bad Ending — "O Dev"** | Alcançar a carteira de trabalho a tempo | O protagonista é levado oficialmente para a vida de programador profissional: contrato PJ, salário de R$ 2.000 e uma série de cláusulas e "benefícios" bastante questionáveis. Ele aceita a proposta e inicia sua carreira — o que o jogo, com toda a ironia, considera o final ruim. |
-| **Good Ending — "A Fazenda"** | O tempo acabar antes de chegar à carteira | O protagonista simplesmente desiste, abandona tudo, compra uma fazenda e passa o restante de seus dias cuidando de plantações e animais, esquecendo de vez a vida de programação. Finalmente livre de bugs, deploys e processos seletivos. |
+| Portal | Cena final |
+|---|---|
+| **CLT**, à esquerda | O protagonista trabalha no escritório e imagina como seria a vida na fazenda. |
+| **Fazenda**, à direita | O protagonista descansa no campo e contempla o pôr do sol. |
+
+Depois da vinheta final, o jogo exibe os créditos. A opção Continuar retorna ao corredor para experimentar o outro final.
 
 ### Elementos de Lore
 
@@ -135,7 +137,7 @@ Assim, a história aparente do jogo é sobre **tornar-se um desenvolvedor melhor
 
 ### Estrutura dos Níveis
 
-O jogo é estruturado em cinco níveis lineares que acompanham a evolução profissional do protagonista (de estudante a sênior). Cada nível funciona como um mapa de plataforma 2D dividido em seções, onde o jogador precisa saltar entre plataformas, evitar perigos e coletar fragmentos de código Python espalhados estrategicamente pelo cenário na ordem correta, abrindo o portal que leva à próxima fase. Depois do quinto nível, há uma fase final especial: um corredor curto em linha reta, sem inimigos nem blocos de código, que funciona como a corrida que decide o final do jogo.
+O jogo é estruturado em cinco níveis lineares que acompanham a evolução profissional do protagonista (de estudante a sênior). Cada nível funciona como um mapa de plataforma 2D dividido em seções, onde o jogador precisa saltar entre plataformas, evitar perigos e coletar fragmentos de código Python espalhados estrategicamente pelo cenário na ordem correta, abrindo o portal que leva à próxima fase. Depois do quinto nível, há uma fase final especial: um corredor curto em linha reta, sem inimigos nem blocos de código, com dois portais que levam aos finais do jogo.
 
 ### Design dos Ambientes
 
