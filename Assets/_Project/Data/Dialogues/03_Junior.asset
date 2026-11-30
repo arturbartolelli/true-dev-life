@@ -15,9 +15,9 @@ MonoBehaviour:
   lines:
   - speaker: {fileID: 11400000, guid: ef5020d40edb70549b3742138fc6664e, type: 2}
     text: "Voc\xEA passou no est\xE1gio! Agora \xE9 J\xFAnior oficial. Sal\xE1rio: R$ 300. Benef\xEDcio: o sal\xE1rio."
-  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+  - speaker: {fileID: 11400000, guid: 09926a960b7b429ebee6497a647497a0, type: 2}
     text: "...\xC9 s\xE9rio?"
   - speaker: {fileID: 11400000, guid: ef5020d40edb70549b3742138fc6664e, type: 2}
     text: "Claro. E tem caf\xE9 \xE0 vontade. Desde que voc\xEA fa\xE7a."
-  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+  - speaker: {fileID: 11400000, guid: 09926a960b7b429ebee6497a647497a0, type: 2}
     text: "Aceito. <i>(com o cora\xE7\xE3o na m\xE3o)</i>"

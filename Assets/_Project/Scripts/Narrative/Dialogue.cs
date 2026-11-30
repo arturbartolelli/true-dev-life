@@ -10,6 +10,8 @@ namespace TrueDevLife.Narrative
         [SerializeField] DialogueCharacter speaker;
         [Tooltip("Aceita as tags de texto do TextMeshPro, como <i>itálico</i>.")]
         [SerializeField, TextArea(2, 5)] string text;
+        [Tooltip("Troca o cenário da tela narrativa a partir desta fala. Vazio = mantém o cenário atual.")]
+        [SerializeField] Sprite backdrop;
 
         public DialogueLine(DialogueCharacter speaker, string text)
         {
@@ -19,6 +21,7 @@ namespace TrueDevLife.Narrative
 
         public DialogueCharacter Speaker => speaker;
         public string Text => text;
+        public Sprite Backdrop => backdrop;
     }
 
     /// <summary>

@@ -1,7 +1,6 @@
 using System.Collections;
 using NUnit.Framework;
 using TrueDevLife.Core;
-using TrueDevLife.Player;
 using TrueDevLife.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -99,41 +98,6 @@ namespace TrueDevLife.Tests
             Assert.IsNotNull(GameObject.Find("RECURSOS E LICENÇAS"));
             Click("VOLTAR"); yield return null;
             Assert.AreEqual("MainMenu", SceneManager.GetActiveScene().name);
-        }
-
-        [UnityTest]
-        public IEnumerator FinalPortals_OpenBothEndings_AndContinueSkipsToCredits()
-        {
-            foreach (var (portalName, nextScene) in new[]
-                { ("Portal CLT", "EndingBad"), ("Portal Fazenda", "EndingGood") })
-            {
-                SceneManager.LoadScene("FinalRun");
-                yield return null;
-                yield return null;
-                var player = Object.FindAnyObjectByType<PlayerController>();
-                var portal = GameObject.Find(portalName);
-                var body = player.GetComponent<Rigidbody2D>();
-                body.position = portal.transform.position;
-                yield return new WaitForFixedUpdate();
-                yield return null;
-                yield return null;
-                Assert.AreEqual(nextScene, SceneManager.GetActiveScene().name);
-
-                yield return new WaitForSecondsRealtime(.4f);
-                Click("CONTINUAR");
-                yield return null;
-                yield return null;
-                Assert.AreEqual("Credits", SceneManager.GetActiveScene().name);
-            }
-        }
-
-        [UnityTest]
-        public IEnumerator TransitionBeforeFinalRun_ContinuesAutomatically()
-        {
-            SceneManager.LoadScene("Story_Escolha");
-            yield return null;
-            yield return new WaitForSecondsRealtime(10.15f);
-            Assert.AreEqual("FinalRun", SceneManager.GetActiveScene().name);
         }
 
         static void Click(string name)

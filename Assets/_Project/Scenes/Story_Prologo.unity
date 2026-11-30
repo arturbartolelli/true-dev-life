@@ -389,11 +389,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24fd39e216565b741ba646cdda42bd46, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TrueDevLife::TrueDevLife.Narrative.NarrativeScreen
-  backdrop: {fileID: 21300000, guid: 185f336c227a4e38ab3e88ffbf73494d, type: 3}
-  farmThought: {fileID: 0}
-  title: Prólogo · Laboratório
-  caption: Primeiro dia no laboratório da UNIFOR. Meu primeiro código já deu erro.
+  backdrop: {fileID: 21300000, guid: 7fc5d018a8be437aacfabd59d04e6204, type: 3}
+  dialogue: {fileID: 11400000, guid: dc532812fe1440841a8b0309c0d30908, type: 2}
   nextScene: 
+  beep: {fileID: 0}
 --- !u!4 &2096889738
 Transform:
   m_ObjectHideFlags: 0

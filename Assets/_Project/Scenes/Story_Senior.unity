@@ -149,10 +149,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TrueDevLife::TrueDevLife.Narrative.NarrativeScreen
   backdrop: {fileID: 21300000, guid: a359462674fb436da089a484120ffd33, type: 3}
-  farmThought: {fileID: 0}
-  title: Sênior · Operações
-  caption: Chamaram pra resolver em produção. Depois disso, vem a decisão que eu venho adiando.
+  dialogue: {fileID: 11400000, guid: b8d295895f986574ba834911646a1008, type: 2}
   nextScene: 
+  beep: {fileID: 0}
 --- !u!4 &291605221
 Transform:
   m_ObjectHideFlags: 0

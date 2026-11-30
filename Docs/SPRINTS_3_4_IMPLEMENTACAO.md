@@ -54,13 +54,13 @@ O jogador não recebe comandos de movimento/pulo enquanto navega em menus. Há p
 2. **Preferências:** altere os dois volumes; ouça a diferença. Em Diálogos, ajuste a velocidade e observe a prévia. Em Acessibilidade, alterne os ícones e a permissão para pular.
 3. **Controles:** remapeie pulo para outra tecla; cancele uma tentativa com Esc; tente uma tecla já usada para movimentação e confirme o aviso. Use as novas teclas no jogo. Restaure o padrão.
 4. **Persistência:** pare e inicie o Play novamente; confira volumes, velocidade, acessibilidade e teclas. No projeto salvo do repositório, fazer teste em uma build confirma também a persistência fora do Editor.
-5. **Vinhetas:** avance pelo clique, Espaço, Enter ou pelo botão de confirmação no controle. Deixe outra tela avançar sozinha após 10 segundos.
+5. **Diálogos:** avance uma fala ainda digitando e outra já completa; use Tab e o botão Pular; desative a opção e confirme que ambos deixam de pular. Abra pausa durante uma fala e confira que ela não avança por trás do menu.
 6. **Pausa:** em Level1, pressione Esc, abra Configurações e Controles, volte e continue. O relógio deve permanecer congelado durante todos esses painéis e continuar do mesmo valor.
 7. **Código:** colete um bloco correto e outro incorreto em tentativas separadas. Verifique som, contador, símbolo e cor. Ícones desativados devem retirar os marcadores, sem alterar as regras do puzzle.
 8. **Inimigos/portal:** derrote inimigos por pulo e confira o som e +10s; complete o código, ouça a abertura do portal e entre nele. O resumo deve exibir os valores daquela tentativa e esperar Continuar antes do interlúdio.
 9. **Dano/timeout:** toque em perigo e deixe o tempo acabar em uma fase comum. Confira as mensagens diferentes e o reinício automático com blocos/relógio reinicializados. Nos últimos 10 segundos, confira o tique acelerado e discreto.
 10. **Reinício manual:** pela pausa, clique Reiniciar fase, cancele e depois confirme. Cancelar deve retornar à pausa. Confirmar deve mostrar a tela curta de reinício.
-11. **Final e créditos:** no FinalRun, entre no portal CLT à esquerda e confira a cena do escritório. Volte pelo botão Continuar e entre no portal Fazenda à direita. As duas vinhetas devem levar aos créditos.
+11. **Final e créditos:** no FinalRun, chegar à carteira leva a EndingBad; deixar o tempo acabar leva a EndingGood, sem a tela de timeout das fases comuns. Ambos devem conduzir a Credits depois do diálogo. Verifique nomes, recursos, rolagem e retorno ao menu.
 12. **Build:** gere uma versão Windows e teste tela cheia/janela, resoluções, Sair, áudio, remapeamento e Continuar. O comportamento real de exibição não pode ser conferido apenas na Game View.
 
 ## Testes automatizados e verificações

@@ -1,17 +1,32 @@
 namespace TrueDevLife.Level
 {
-    public enum Ending { None, Office, Farm }
+    public enum Ending
+    {
+        None,
+        /// <summary>"O Dev": chegou à carteira de trabalho a tempo.</summary>
+        Bad,
+        /// <summary>"A Fazenda": o tempo acabou antes da carteira.</summary>
+        Good,
+    }
 
-    // The first portal entered fixes the ending, even if multiple contacts arrive in the same frame.
+    /// <summary>
+    /// Regra da corrida final: o que acontecer primeiro decide o final, e a decisão não muda mais.
+    /// Chegar à carteira a tempo dá o final ruim; deixar o tempo acabar dá o final bom.
+    /// </summary>
     public sealed class FinalRunRace
     {
         public Ending Result { get; private set; }
+        public bool IsDecided => Result != Ending.None;
 
-        public bool Choose(Ending ending)
+        /// <returns>true se este evento decidiu o final.</returns>
+        public bool ReachWorkCard() => Decide(Ending.Bad);
+
+        /// <returns>true se este evento decidiu o final.</returns>
+        public bool RunOutOfTime() => Decide(Ending.Good);
+
+        bool Decide(Ending ending)
         {
-            if (Result != Ending.None || (ending != Ending.Office && ending != Ending.Farm))
-                return false;
-
+            if (IsDecided) return false;
             Result = ending;
             return true;
         }

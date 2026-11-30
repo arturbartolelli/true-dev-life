@@ -389,11 +389,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24fd39e216565b741ba646cdda42bd46, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TrueDevLife::TrueDevLife.Narrative.NarrativeScreen
-  backdrop: {fileID: 21300000, guid: b277298f574844dab50eba7c496b53ad, type: 3}
-  farmThought: {fileID: 21300000, guid: 370cfbc512d34c6ca5d41f3e2d221605, type: 3}
-  title: Final · CLT
-  caption: De volta à mesa. Às vezes me pego pensando em como seria a vida na fazenda.
+  backdrop: {fileID: 21300000, guid: be170d2410ce484a8ec72f6a455bde47, type: 3}
+  dialogue: {fileID: 11400000, guid: 2db4caa588fa6bb4bbfaaf2cd30d5531, type: 2}
   nextScene: Credits
+  beep: {fileID: 0}
 --- !u!4 &1706366925
 Transform:
   m_ObjectHideFlags: 0

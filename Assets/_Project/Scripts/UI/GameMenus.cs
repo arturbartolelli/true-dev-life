@@ -89,9 +89,7 @@ namespace TrueDevLife.UI
             if (!cancel && !pause) return;
             string scene = SceneManager.GetActiveScene().name;
             if (BlocksGameplay) { GameAudio.Play(SoundCue.Back, .6f); back?.Invoke(); }
-            else if (scene != "MainMenu" && scene != "Credits" &&
-                !scene.StartsWith("Story_", StringComparison.Ordinal) &&
-                scene != "EndingBad" && scene != "EndingGood") ShowPause();
+            else if (scene != "MainMenu" && scene != "Credits") ShowPause();
         }
 
         RectTransform Begin(string title, string eyebrow, Action onBack, bool wide = false)
@@ -289,7 +287,7 @@ namespace TrueDevLife.UI
         {
             "Level1" => "FASE 1 · UNIVERSIDADE", "Level2" => "FASE 2 · ESTÁGIO",
             "Level3" => "FASE 3 · JÚNIOR", "Level4" => "FASE 4 · PLENO", "Level5" => "FASE 5 · SÊNIOR",
-            "FinalRun" => "ESCOLHA FINAL", "Story_Prologo" => "PRÓLOGO",
+            "FinalRun" => "CORRIDA FINAL", "Story_Prologo" => "PRÓLOGO",
             _ => scene?.Replace("Story_", "INTERLÚDIO · ").ToUpperInvariant() ?? ""
         };
     }
