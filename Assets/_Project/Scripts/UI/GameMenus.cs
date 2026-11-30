@@ -23,6 +23,7 @@ namespace TrueDevLife.UI
         bool fromPause;
         bool terminalScreen;
         Coroutine restartRoutine;
+        ScrollRect pageScroll;
         public static bool BlocksGameplay => instance != null && instance.overlay != null && instance.overlay.gameObject.activeSelf;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -81,6 +82,7 @@ namespace TrueDevLife.UI
                 var area = ((RectTransform)canvas.transform).rect.size;
                 float scale = Mathf.Min(1f, Mathf.Min((area.x - 40) / page.sizeDelta.x, (area.y - 40) / page.sizeDelta.y));
                 page.localScale = Vector3.one * Mathf.Max(.1f, scale);
+                if (pageScroll != null && rebind == null) ScrollWithKeys(pageScroll);
             }
             if (rebind != null || terminalScreen || GameInput.IsSuppressed) return;
             bool cancel = Keyboard.current?.escapeKey.wasPressedThisFrame == true ||
@@ -97,6 +99,7 @@ namespace TrueDevLife.UI
             UiKit.EnsureEvents();
             overlay.gameObject.SetActive(true);
             if (page != null) { page.gameObject.SetActive(false); Destroy(page.gameObject); }
+            pageScroll = null;
             page = UiKit.Rect(overlay, title, 0, 0, wide ? 1300 : 1120, 900);
             page.anchorMin = page.anchorMax = page.pivot = new Vector2(.5f,.5f);
             page.anchoredPosition = Vector2.zero;
@@ -144,16 +147,22 @@ namespace TrueDevLife.UI
                         () => { Hide(); GameSave.NewGame(); }, ShowMainMenu);
                 else { Hide(); GameSave.NewGame(); }
             }, true);
-            var resume = UiKit.Button(page, "CONTINUAR", 674, 292, 548, 66, () => { Hide(); GameSave.Continue(); });
-            resume.interactable = GameSave.CanContinue;
-            UiKit.Button(page, "CONFIGURAÇÕES", 674, 374, 548, 66, ShowSettings);
-            UiKit.Button(page, "CONTROLES", 674, 456, 548, 66, ShowControls);
-            UiKit.Button(page, "CRÉDITOS", 674, 538, 548, 66, ShowCredits);
-            UiKit.Button(page, "SAIR", 674, 620, 548, 66, () => Confirm("ENCERRAR SESSÃO?",
+            // Continuar só existe quando há save; sem ele, os demais botões sobem uma posição.
+            Button resume = null;
+            float y = 292;
+            if (GameSave.CanContinue)
+            {
+                resume = UiKit.Button(page, "CONTINUAR", 674, y, 548, 66, () => { Hide(); GameSave.Continue(); });
+                y += 82;
+            }
+            UiKit.Button(page, "CONFIGURAÇÕES", 674, y, 548, 66, ShowSettings); y += 82;
+            UiKit.Button(page, "CONTROLES", 674, y, 548, 66, ShowControls); y += 82;
+            UiKit.Button(page, "CRÉDITOS", 674, y, 548, 66, ShowCredits); y += 82;
+            UiKit.Button(page, "SAIR", 674, y, 548, 66, () => Confirm("ENCERRAR SESSÃO?",
                 "Seu progresso já está salvo.", Quit, ShowMainMenu));
             UiKit.Label(page, GameSave.CanContinue ? "SALVO: " + FriendlyScene(GameSave.SavedScene) : "UMA NOVA JORNADA ESPERA POR VOCÊ.",
                 676, 718, 544, 64, 19, UiKit.Muted);
-            Footer(); UiKit.Focus(GameSave.CanContinue ? resume : play);
+            Footer(); UiKit.Focus(resume != null ? resume : play);
         }
 
         public void ShowPause()
@@ -203,15 +212,11 @@ namespace TrueDevLife.UI
             UiKit.Focus(button);
         }
 
-        public void ShowRestart(RestartReason reason, Action reload)
+        public void ShowRestart(RestartReason reason, Action reload, DeathCause cause = DeathCause.Generic)
         {
             Time.timeScale = 0f; terminalScreen = true;
-            string title = reason == RestartReason.Timeout ? "TIMEOUT ERROR" :
-                reason == RestartReason.Damage ? "RUNTIME ERROR" : "RECOMPILANDO...";
+            var (title, message) = RestartMessages.For(reason, cause);
             Begin(title, "UMA NOVA TENTATIVA", null);
-            string message = reason == RestartReason.Timeout ? "O prazo venceu. O café não fez milagre." :
-                reason == RestartReason.Damage ? "Exceção não tratada: desenvolvedor encontrou um bug." :
-                "Limpando o console e organizando as ideias.";
             UiKit.Label(page, message, 120, 300, 880, 150, 34, null, TextAlignmentOptions.Center);
             UiKit.Label(page, "REINICIANDO A FASE", 120, 535, 880, 80, 30, UiKit.Red, TextAlignmentOptions.Center);
             Footer("OS BLOCOS E O RELÓGIO VOLTARÃO AO ESTADO INICIAL.");
@@ -246,23 +251,46 @@ namespace TrueDevLife.UI
             string content = "MÚSICA\nHydroGene — High Quality 8-bit / Chiptune Musics\nCC0 • hydrogene.itch.io/high-quality-8-bit-musics\n\n" +
                 "EFEITOS SONOROS\nKenney — Interface Sounds\nCC0 • kenney.nl/assets/interface-sounds\n\n" +
                 "AMBIÊNCIA\nkai_audio — Computer Hum (440742)\nPixabay Content License • pixabay.com\n\n" +
-                "TIPOGRAFIA\nInter — SIL Open Font License 1.1\nLiberation Sans — SIL Open Font License 1.1\n\n" +
+                "TIPOGRAFIA\nPress Start 2P (CodeMan38) — SIL Open Font License 1.1\nInter — SIL Open Font License 1.1\nLiberation Sans — SIL Open Font License 1.1\n\n" +
                 "Arte, cenários e roteiro: recursos já presentes no projeto da equipe.\nA relação completa das faixas está em Docs/AUDIO_E_LICENCAS.md.";
-            var viewport = UiKit.Rect(page, "Credits viewport", 80, 205, 960, 530);
+            var viewport = UiKit.Rect(page, "Credits viewport", 80, 205, 920, 530);
             viewport.gameObject.AddComponent<RectMask2D>();
             var scroll = viewport.gameObject.AddComponent<ScrollRect>();
-            var text = UiKit.Label(viewport, content, 0, 0, 920, 860, 25);
+            var text = UiKit.Label(viewport, content, 0, 0, 900, 530, 25);
             text.overflowMode = TextOverflowModes.Overflow;
+            // A área rolável acompanha o texto, sem espaço vazio no fim.
+            text.rectTransform.sizeDelta = new Vector2(900, Mathf.Max(530, text.GetPreferredValues(content, 900, 0).y + 24));
             scroll.viewport = viewport; scroll.content = text.rectTransform;
             scroll.horizontal = false; scroll.vertical = true; scroll.scrollSensitivity = 34;
             // Uma superfície transparente recebe a rolagem também nas áreas vazias do texto.
             var hit = viewport.gameObject.AddComponent<Image>(); hit.color = Color.clear;
-            UiKit.Button(page, "ROLAR PARA CIMA", 80, 758, 300, 56,
-                () => scroll.verticalNormalizedPosition = Mathf.Min(1, scroll.verticalNormalizedPosition + .3f));
-            UiKit.Button(page, "ROLAR PARA BAIXO", 410, 758, 300, 56,
-                () => scroll.verticalNormalizedPosition = Mathf.Max(0, scroll.verticalNormalizedPosition - .3f));
-            var close = UiKit.Button(page, "VOLTAR", 740, 758, 300, 56, ShowCredits);
-            Footer(); UiKit.Focus(close);
+            scroll.verticalScrollbar = UiKit.Scrollbar(page, 1022, 205, 18, 530);
+            scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
+            pageScroll = scroll;
+            var close = UiKit.Button(page, "VOLTAR", 410, 758, 300, 56, ShowCredits);
+            Footer("RODA DO MOUSE / SETAS: ROLAR      ENTER / ESC: VOLTAR"); UiKit.Focus(close);
+        }
+
+        /// <summary>Rolagem por teclado e controle na página com texto longo (o mouse usa a roda ou a barra).</summary>
+        void ScrollWithKeys(ScrollRect scroll)
+        {
+            float direction = 0;
+            var keyboard = Keyboard.current;
+            if (keyboard != null)
+            {
+                if (keyboard.upArrowKey.isPressed || keyboard.wKey.isPressed) direction += 1;
+                if (keyboard.downArrowKey.isPressed || keyboard.sKey.isPressed) direction -= 1;
+            }
+            var gamepad = Gamepad.current;
+            if (gamepad != null)
+            {
+                float stick = gamepad.dpad.y.ReadValue() + gamepad.leftStick.y.ReadValue();
+                if (Mathf.Abs(stick) > .3f) direction += Mathf.Clamp(stick, -1, 1);
+            }
+            float range = scroll.content.rect.height - scroll.viewport.rect.height;
+            if (direction == 0 || range <= 0) return;
+            scroll.verticalNormalizedPosition = Mathf.Clamp01(
+                scroll.verticalNormalizedPosition + direction * 700f * Time.unscaledDeltaTime / range);
         }
 
         void CreditsBack()

@@ -42,7 +42,8 @@ namespace TrueDevLife.Enemies
 
             var death = other.GetComponentInParent<PlayerDeath>();
             if (death != null)
-                death.Kill();
+                death.Kill(GetComponentInParent<InfiniteLoop>() != null ? DeathCause.InfiniteLoop :
+                    GetComponentInParent<NullPointer>() != null ? DeathCause.NullPointer : DeathCause.Generic);
         }
 
         void Defeat(Rigidbody2D playerBody)

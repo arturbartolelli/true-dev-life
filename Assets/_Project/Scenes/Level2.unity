@@ -4231,7 +4231,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5511723699647722877, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
       propertyPath: m_text
-      value: '    print("Aprovado:", nota)'
+      value: '    print("Aprovado")'
       objectReference: {fileID: 0}
     - target: {fileID: 5511723699647722877, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
       propertyPath: m_fontSize
@@ -4239,11 +4239,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6814858815733742315, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
       propertyPath: line
-      value: '    print("Aprovado:", nota)'
+      value: '    print("Aprovado")'
       objectReference: {fileID: 0}
     - target: {fileID: 8505579445782983110, guid: b719e8e659b6b1341bd2bffcea74e1b0, type: 3}
       propertyPath: m_Name
-      value: Block print("Aprovado:", nota)
+      value: Block print("Aprovado")
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -5,7 +5,8 @@ using UnityEngine.SceneManagement;
 
 namespace TrueDevLife.Core
 {
-    public enum RestartReason { Manual, Damage, Timeout }
+    /// <summary>Undecided: o tempo da corrida final acabou sem carteira nem portal da fazenda.</summary>
+    public enum RestartReason { Manual, Damage, Timeout, Undecided }
     /// <summary>
     /// Ponto único para reiniciar e concluir fases.
     /// Dano, queda no vazio, fim do tempo e o botão "Reiniciar fase" da pausa chamam RestartLevel().
@@ -35,14 +36,16 @@ namespace TrueDevLife.Core
 
         public static void RestartLevel() => RestartLevel(RestartReason.Manual);
 
-        public static void RestartLevel(RestartReason reason)
+        public static void RestartLevel(RestartReason reason) => RestartLevel(reason, DeathCause.Generic);
+
+        public static void RestartLevel(RestartReason reason, DeathCause cause)
         {
             if (IsTransitioning) return;
             IsTransitioning = true;
 
             Restarting?.Invoke();
             int current = SceneManager.GetActiveScene().buildIndex;
-            GameMenus.Ensure().ShowRestart(reason, () => Load(current));
+            GameMenus.Ensure().ShowRestart(reason, () => Load(current), cause);
         }
 
         /// <summary>

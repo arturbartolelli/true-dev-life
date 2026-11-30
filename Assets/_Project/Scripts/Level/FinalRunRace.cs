@@ -3,15 +3,16 @@ namespace TrueDevLife.Level
     public enum Ending
     {
         None,
-        /// <summary>"O Dev": chegou à carteira de trabalho a tempo.</summary>
+        /// <summary>"O Dev": pegou a carteira de trabalho.</summary>
         Bad,
-        /// <summary>"A Fazenda": o tempo acabou antes da carteira.</summary>
+        /// <summary>"A Fazenda": pulou a carteira e entrou no portal da fazenda (só existe com as 5 sementes).</summary>
         Good,
     }
 
     /// <summary>
-    /// Regra da corrida final: o que acontecer primeiro decide o final, e a decisão não muda mais.
-    /// Chegar à carteira a tempo dá o final ruim; deixar o tempo acabar dá o final bom.
+    /// Regra da corrida final: o primeiro destino alcançado decide o final, e a decisão não muda mais.
+    /// Carteira de trabalho = final ruim; portal da fazenda (atrás da carteira) = final bom.
+    /// Se o tempo acabar sem nenhum dos dois, não há final: a corrida recomeça.
     /// </summary>
     public sealed class FinalRunRace
     {
@@ -22,7 +23,13 @@ namespace TrueDevLife.Level
         public bool ReachWorkCard() => Decide(Ending.Bad);
 
         /// <returns>true se este evento decidiu o final.</returns>
-        public bool RunOutOfTime() => Decide(Ending.Good);
+        public bool EnterFarmPortal() => Decide(Ending.Good);
+
+        /// <returns>true se a corrida deve recomeçar (o tempo acabou sem nenhum final decidido).</returns>
+        public bool RunOutOfTime() => !IsDecided;
+
+        /// <summary>O portal da fazenda só aparece com todas as sementes secretas.</summary>
+        public static bool FarmPortalUnlocked(int seedsFound, int seedsTotal) => seedsTotal > 0 && seedsFound >= seedsTotal;
 
         bool Decide(Ending ending)
         {

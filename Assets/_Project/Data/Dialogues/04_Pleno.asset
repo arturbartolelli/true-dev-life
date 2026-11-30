@@ -15,9 +15,19 @@ MonoBehaviour:
   lines:
   - speaker: {fileID: 11400000, guid: 4f8dd30bf0659c842a7095c0b6765825, type: 2}
     text: "Subiu pra Pleno! Parab\xE9ns. Agora voc\xEA recebe... um Sonho de Valsa."
+    backdrop: {fileID: 0}
   - speaker: {fileID: 11400000, guid: e878d0016a854a0c9e8af40c760fc95f, type: 2}
     text: "S\xF3 isso?"
+    backdrop: {fileID: 0}
   - speaker: {fileID: 11400000, guid: 4f8dd30bf0659c842a7095c0b6765825, type: 2}
     text: "\xC9 o benef\xEDcio mais doce que a gente conseguiu aprovar. Aproveita."
+    backdrop: {fileID: 0}
   - speaker: {fileID: 11400000, guid: e878d0016a854a0c9e8af40c760fc95f, type: 2}
     text: ...Valeu pelo chocolate.
+    backdrop: {fileID: 0}
+  - speaker: {fileID: 11400000, guid: 4f8dd30bf0659c842a7095c0b6765825, type: 2}
+    text: "Reparou? T\xE1 tudo quase em alta defini\xE7\xE3o. Pleno enxerga o sistema inteiro."
+    backdrop: {fileID: 0}
+  - speaker: {fileID: 11400000, guid: e878d0016a854a0c9e8af40c760fc95f, type: 2}
+    text: Inclusive os problemas. Principalmente os problemas.
+    backdrop: {fileID: 0}

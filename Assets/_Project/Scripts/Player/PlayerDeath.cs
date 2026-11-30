@@ -11,11 +11,14 @@ namespace TrueDevLife.Player
     {
         public bool IsDead { get; private set; }
 
-        public void Kill()
+        public void Kill() => Kill(DeathCause.Generic);
+
+        /// <param name="cause">O que matou: muda o texto da tela de reinício.</param>
+        public void Kill(DeathCause cause)
         {
             if (IsDead || LevelFlow.IsTransitioning) return;
             IsDead = true;
-            LevelFlow.RestartLevel(RestartReason.Damage);
+            LevelFlow.RestartLevel(RestartReason.Damage, cause);
         }
     }
 }

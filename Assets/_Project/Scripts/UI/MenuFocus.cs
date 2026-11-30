@@ -15,7 +15,15 @@ namespace TrueDevLife.UI
         public bool Accent;
         bool pointer, selected;
         bool focused;
-        public void OnPointerEnter(PointerEventData data) { pointer = true; Refresh(); }
+        public void OnPointerEnter(PointerEventData data)
+        {
+            pointer = true;
+            // O mouse move o foco: um único botão destacado, e Enter confirma o que está sob o cursor.
+            var selectable = GetComponent<Selectable>();
+            if (selectable.IsInteractable() && EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(gameObject);
+            Refresh();
+        }
         public void OnPointerExit(PointerEventData data) { pointer = false; Refresh(); }
         public void OnSelect(BaseEventData data) { selected = true; Refresh(); }
         public void OnDeselect(BaseEventData data) { selected = false; Refresh(); }

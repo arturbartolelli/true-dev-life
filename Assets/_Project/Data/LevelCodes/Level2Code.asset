@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level2Code
   m_EditorClassIdentifier: TrueDevLife::TrueDevLife.Code.LevelCode
   lines:
-  - 'nota = 6'
-  - 'nota = nota + 2'
+  - nota = 6
+  - nota = nota + 2
   - 'if nota >= 7:'
-  - '    print("Aprovado:", nota)'
+  - '    print("Aprovado")'
