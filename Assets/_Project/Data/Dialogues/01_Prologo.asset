@@ -21,6 +21,7 @@ MonoBehaviour:
     text: "Siga em frente. O laborat\xF3rio t\xE1 cheio de gente que tamb\xE9m achava que ia mudar o mundo."
   - speaker: {fileID: 11400000, guid: d4cb2f44bf216e1448c56fccc7cde460, type: 2}
     text: "Olha s\xF3, novo recruta. Aqui voc\xEA vai coletar peda\xE7os de c\xF3digo, montar na ordem certa e torcer pra n\xE3o dar Runtime Error."
+    backdrop: {fileID: 21300000, guid: 6ebf55b7ea5b45839cdad2771b394f13, type: 3}
   - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
     text: Tipo... aprender programando?
   - speaker: {fileID: 11400000, guid: d4cb2f44bf216e1448c56fccc7cde460, type: 2}

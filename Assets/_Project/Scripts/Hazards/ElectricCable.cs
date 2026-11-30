@@ -19,10 +19,8 @@ namespace TrueDevLife.Hazards
         [SerializeField] float cycleOffset;
 
         [Header("Visual")]
-        [SerializeField] Color liveColor = new(1f, 0.9f, 0.2f);
-        [SerializeField] Color offColor = new(0.35f, 0.35f, 0.35f);
-        [Tooltip("Velocidade da piscada enquanto energizado.")]
-        [SerializeField] float flickerSpeed = 18f;
+        [SerializeField] Sprite liveSprite;
+        [SerializeField] Sprite offSprite;
 
         Collider2D hazardCollider;
         SpriteRenderer spriteRenderer;
@@ -43,12 +41,6 @@ namespace TrueDevLife.Hazards
             bool live = alwaysLive || ElectricCycle.IsLive(elapsed, liveDuration, offDuration, cycleOffset);
             if (live != IsLive)
                 SetLive(live);
-
-            if (spriteRenderer != null && IsLive)
-            {
-                float flicker = 0.75f + 0.25f * Mathf.Sin(elapsed * flickerSpeed);
-                spriteRenderer.color = Color.Lerp(offColor, liveColor, flicker);
-            }
         }
 
         void SetLive(bool live)
@@ -56,7 +48,10 @@ namespace TrueDevLife.Hazards
             IsLive = live;
             hazardCollider.enabled = live;
             if (spriteRenderer != null)
-                spriteRenderer.color = live ? liveColor : offColor;
+            {
+                var sprite = live ? liveSprite : offSprite;
+                if (sprite != null) spriteRenderer.sprite = sprite;
+            }
         }
     }
 

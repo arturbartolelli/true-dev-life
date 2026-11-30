@@ -15,15 +15,16 @@ MonoBehaviour:
   lines:
   - speaker: {fileID: 11400000, guid: cb3f2bec0ade2a14382975989d817daa, type: 2}
     text: "Parab\xE9ns por chegar at\xE9 aqui! S\xE9rio, voc\xEA tem o perfil que a gente busca. N\xF3s n\xE3o somos s\xF3 uma empresa... somos uma fam\xEDlia."
-  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+  - speaker: {fileID: 11400000, guid: ac63b2375b124cef89d67f210aa81dd6, type: 2}
     text: "Fam\xEDlia?"
   - speaker: {fileID: 11400000, guid: cb3f2bec0ade2a14382975989d817daa, type: 2}
     text: "Exato! Ambiente super descontra\xEDdo, horizontal, sem hierarquia (mas a gente tem organograma). Mesa de sinuca, cerveja na sexta, happy hour e foco total em resultados. Cultura de dono, mindset de dono, vibe de dono."
   - speaker: {fileID: 11400000, guid: cb3f2bec0ade2a14382975989d817daa, type: 2}
     text: "A proposta \xE9 clara: contrato PJ, R$ 2.000, 44 horas semanais, bate ponto todo dia, usa a nossa farda da empresa (sim, farda) e, de benef\xEDcio, Spotify Premium pra voc\xEA ouvir playlist de produtividade enquanto entrega."
-  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+  - speaker: {fileID: 11400000, guid: ac63b2375b124cef89d67f210aa81dd6, type: 2}
     text: Farda e ponto... sendo PJ?
   - speaker: {fileID: 11400000, guid: cb3f2bec0ade2a14382975989d817daa, type: 2}
     text: "\xC9 o futuro do trabalho, parceiro. Somos disruptivos, \xE1geis e estamos mudando o mundo. Topa fazer parte dessa jornada?"
-  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+  - speaker: {fileID: 11400000, guid: ac63b2375b124cef89d67f210aa81dd6, type: 2}
     text: "...T\xE1."
+    backdrop: {fileID: 21300000, guid: b277298f574844dab50eba7c496b53ad, type: 3}

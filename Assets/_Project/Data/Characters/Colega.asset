@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Colega
   m_EditorClassIdentifier: TrueDevLife::TrueDevLife.Narrative.DialogueCharacter
   displayName: Colega
-  portrait: {fileID: 0}
+  portrait: {fileID: 21300000, guid: 41d9d253af404a4ebe75e1dbf7057ef6, type: 3}
   beepPitch: 1.25

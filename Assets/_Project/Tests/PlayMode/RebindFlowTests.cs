@@ -63,14 +63,14 @@ namespace TrueDevLife.Tests
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.V));
             yield return new WaitForSecondsRealtime(.25f);
             var jump = InputSystem.actions.FindAction("Player/Jump", true);
-            Assert.AreEqual("<Keyboard>/v", jump.bindings[0].effectivePath.ToLowerInvariant());
-            Assert.IsTrue(PlayerPrefs.GetString(PlayerKey).Contains("<Keyboard>/v"));
+            Assert.AreEqual("<keyboard>/v", jump.bindings[0].effectivePath.ToLowerInvariant());
+            Assert.IsTrue(PlayerPrefs.GetString(PlayerKey).ToLowerInvariant().Contains("<keyboard>/v"));
 
             InputSystem.QueueStateEvent(keyboard, new KeyboardState()); yield return null;
             Click("V"); yield return null; yield return null;
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.A));
             yield return new WaitForSecondsRealtime(.25f);
-            Assert.AreEqual("<Keyboard>/v", jump.bindings[0].effectivePath.ToLowerInvariant(),
+            Assert.AreEqual("<keyboard>/v", jump.bindings[0].effectivePath.ToLowerInvariant(),
                 "A já movimenta para a esquerda; o remapeamento anterior deve ser mantido.");
         }
 

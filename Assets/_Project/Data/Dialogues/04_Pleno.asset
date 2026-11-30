@@ -15,9 +15,9 @@ MonoBehaviour:
   lines:
   - speaker: {fileID: 11400000, guid: 4f8dd30bf0659c842a7095c0b6765825, type: 2}
     text: "Subiu pra Pleno! Parab\xE9ns. Agora voc\xEA recebe... um Sonho de Valsa."
-  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+  - speaker: {fileID: 11400000, guid: e878d0016a854a0c9e8af40c760fc95f, type: 2}
     text: "S\xF3 isso?"
   - speaker: {fileID: 11400000, guid: 4f8dd30bf0659c842a7095c0b6765825, type: 2}
     text: "\xC9 o benef\xEDcio mais doce que a gente conseguiu aprovar. Aproveita."
-  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+  - speaker: {fileID: 11400000, guid: e878d0016a854a0c9e8af40c760fc95f, type: 2}
     text: ...Valeu pelo chocolate.

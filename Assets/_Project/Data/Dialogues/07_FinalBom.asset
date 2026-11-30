@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: 07_FinalBom
   m_EditorClassIdentifier: TrueDevLife::TrueDevLife.Narrative.Dialogue
   lines:
-  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+  - speaker: {fileID: 11400000, guid: ac63b2375b124cef89d67f210aa81dd6, type: 2}
     text: "Cheguei at\xE9 S\xEAnior. Coletei c\xF3digo, matei bug, sobrevivi a caf\xE9 derramado e loop infinito."
-  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+  - speaker: {fileID: 11400000, guid: ac63b2375b124cef89d67f210aa81dd6, type: 2}
     text: E no final? O mercado te oferece 2 mil, farda e Spotify.
-  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+  - speaker: {fileID: 11400000, guid: ac63b2375b124cef89d67f210aa81dd6, type: 2}
     text: "A verdade \xE9 que a tech precarizou o sonho."
-  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+  - speaker: {fileID: 11400000, guid: ac63b2375b124cef89d67f210aa81dd6, type: 2}
     text: "Felicidade de verdade? \xC9 largar tudo, plantar, colher e n\xE3o ter que fazer deploy na sexta."
-  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+  - speaker: {fileID: 11400000, guid: ac63b2375b124cef89d67f210aa81dd6, type: 2}
     text: "Sem bugs. Sem deadline. S\xF3 o vento."
+    backdrop: {fileID: 21300000, guid: 22486e7d9c68569ba1351c54996d6a5d, type: 3}
