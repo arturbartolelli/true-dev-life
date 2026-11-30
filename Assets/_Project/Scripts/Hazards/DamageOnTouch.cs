@@ -14,11 +14,16 @@ namespace TrueDevLife.Hazards
 
         void OnCollisionEnter2D(Collision2D collision) => TryKill(collision.collider);
 
-        static void TryKill(Collider2D other)
+        void TryKill(Collider2D other)
         {
             var death = other.GetComponentInParent<PlayerDeath>();
             if (death != null)
-                death.Kill();
+                death.Kill(Cause);
         }
+
+        /// <summary>Cabo elétrico ou zona de queda (KillZone, abaixo do mapa); o resto é dano genérico.</summary>
+        TrueDevLife.Core.DeathCause Cause =>
+            GetComponent<ElectricCable>() != null ? TrueDevLife.Core.DeathCause.ElectricCable :
+            name.StartsWith("KillZone") ? TrueDevLife.Core.DeathCause.Fall : TrueDevLife.Core.DeathCause.Generic;
     }
 }

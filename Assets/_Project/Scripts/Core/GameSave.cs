@@ -47,6 +47,7 @@ namespace TrueDevLife.Core
         public static void NewGame()
         {
             Progress.Clear();
+            SecretSeeds.Clear();
             Time.timeScale = 1f;
             SceneManager.LoadScene(FirstCampaignSceneIndex);
         }

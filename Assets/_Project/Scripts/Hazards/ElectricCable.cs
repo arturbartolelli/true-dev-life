@@ -32,6 +32,8 @@ namespace TrueDevLife.Hazards
         {
             hazardCollider = GetComponent<Collider2D>();
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+            // Faíscas enquanto energizado: o sprite sozinho quase não mostra que o cabo dá choque.
+            if (GetComponent<CableSparks>() == null) gameObject.AddComponent<CableSparks>();
             SetLive(alwaysLive || ElectricCycle.IsLive(0f, liveDuration, offDuration, cycleOffset));
         }
 

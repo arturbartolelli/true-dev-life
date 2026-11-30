@@ -19,7 +19,13 @@ namespace TrueDevLife.Hazards
         Collider2D floorCollider;
         PlayerController affected;
 
-        void Awake() => floorCollider = GetComponent<Collider2D>();
+        void Awake()
+        {
+            floorCollider = GetComponent<Collider2D>();
+            // Placa de aviso: a poça sozinha não deixa claro que o chão escorrega.
+            if (GetComponentInChildren<WetFloorSign>() == null)
+                WetFloorSign.Place(floorCollider, GetComponentInChildren<SpriteRenderer>());
+        }
 
         void OnCollisionStay2D(Collision2D collision)
         {

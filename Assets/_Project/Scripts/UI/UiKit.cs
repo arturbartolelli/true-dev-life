@@ -89,8 +89,11 @@ namespace TrueDevLife.UI
             colors.selectedColor = colors.highlightedColor;
             colors.disabledColor = new Color(.42f,.47f,.56f,.65f);
             button.colors = colors;
-            Label(panel.transform, caption, 42, 0, w - 76, h, h < 58 ? 22 : 26,
+            var text = Label(panel.transform, caption, 42, 0, w - 76, h, h < 58 ? 22 : 26,
                 null, TextAlignmentOptions.Center);
+            // Rótulo de botão nunca quebra linha: em botão estreito a fonte encolhe.
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            text.enableAutoSizing = true; text.fontSizeMax = text.fontSize; text.fontSizeMin = text.fontSize * .5f;
             var marker = Label(panel.transform, ">", 14, 0, 26, h, 28, Cyan).gameObject;
             marker.SetActive(false);
             var feedback = panel.gameObject.AddComponent<MenuFocus>();
@@ -118,6 +121,21 @@ namespace TrueDevLife.UI
             slider.SetValueWithoutNotify(value);
             slider.onValueChanged.AddListener(onChange);
             return slider;
+        }
+
+        /// <summary>Barra vertical arrastável pelo mouse; fora da navegação por teclado.</summary>
+        public static Scrollbar Scrollbar(Transform parent, float x, float y, float w, float h)
+        {
+            var root = Rect(parent, "Scrollbar", x, y, w, h);
+            var track = root.gameObject.AddComponent<Image>(); track.color = new Color(.12f,.23f,.4f);
+            var area = Rect(root, "Sliding Area", 0, 0, w, h); Stretch(area);
+            var handle = Rect(area, "Handle", 0, 0, w, h); Stretch(handle);
+            var grip = handle.gameObject.AddComponent<Image>(); grip.color = Cyan; PaletteBinding.Bind(grip, grip.color);
+            var bar = root.gameObject.AddComponent<Scrollbar>();
+            bar.handleRect = handle; bar.targetGraphic = grip;
+            bar.direction = UnityEngine.UI.Scrollbar.Direction.BottomToTop;
+            bar.navigation = new Navigation { mode = Navigation.Mode.None };
+            return bar;
         }
 
         public static void Focus(Selectable selectable)

@@ -9,9 +9,10 @@ using UnityEngine.UI;
 namespace TrueDevLife.Level
 {
     /// <summary>
-    /// Fase final: corrida curta até a carteira de trabalho. Não reinicia quando o tempo acaba —
-    /// o fim do tempo leva ao final bom (fazenda) e chegar à carteira leva ao final ruim (PJ).
-    /// O LevelTimer da cena precisa estar com "Restart On Time Up" desmarcado.
+    /// Fase final: corrida curta até a carteira de trabalho. Pegar a carteira leva ao final ruim (PJ).
+    /// Com as 5 sementes secretas, surge atrás da carteira o portal da fazenda: pular a carteira e
+    /// entrar nele é "largar tudo" (final bom). Se o tempo acabar sem nenhum dos dois, a corrida recomeça.
+    /// O LevelTimer da cena precisa estar com "Restart On Time Up" desmarcado (quem reinicia é o FinalRun).
     /// </summary>
     public class FinalRun : MonoBehaviour
     {
@@ -27,9 +28,18 @@ namespace TrueDevLife.Level
         [SerializeField] string startMessage = "A carteira de trabalho está no fim do corredor. Corra!";
         [SerializeField] float startMessageDuration = 2.5f;
         [SerializeField] string reachedMessage = "CONTRATADO!";
-        [SerializeField] string timeUpMessage = "O tempo acabou... e tudo bem.";
+        [SerializeField] string farmMessage = "Largou tudo. Rumo à fazenda!";
+        [SerializeField] string portalHint = "Algo brotou atrás da carteira...";
+
+        [Header("Portal da fazenda")]
+        [Tooltip("Sprite do portal secreto (portal_fazenda). Aparece só com todas as sementes.")]
+        [SerializeField] Sprite farmPortalSprite;
+        [Tooltip("Distância, em unidades, entre o fim da carteira e o portal.")]
+        [SerializeField] float portalDistance = 3.5f;
 
         readonly FinalRunRace race = new();
+        FarmPortal farmPortal;
+        public bool FarmPortalOpen => farmPortal != null;
         TextMeshProUGUI messageLabel;
 
         public Ending Result => race.Result;
@@ -52,7 +62,42 @@ namespace TrueDevLife.Level
             if (timer != null) timer.TimeUp -= OnTimeUp;
         }
 
-        void Start() => StartCoroutine(ShowStartMessage());
+        void Start()
+        {
+            if (FinalRunRace.FarmPortalUnlocked(SecretSeeds.Count, SecretSeeds.Total)) OpenFarmPortal();
+            StartCoroutine(ShowStartMessage());
+        }
+
+        void OpenFarmPortal()
+        {
+            var card = FindFirstObjectByType<WorkCard>();
+            if (card == null) { Debug.LogWarning($"{name}: sem WorkCard na cena; portal da fazenda não criado.", this); return; }
+            var bounds = card.GetComponent<Collider2D>().bounds;
+            farmPortal = FarmPortal.Create(this, farmPortalSprite, new Vector2(bounds.max.x + portalDistance, bounds.min.y));
+            FitCardToArt(card);
+        }
+
+        /// <summary>
+        /// A colisão da carteira ia até 2,4 de altura, acima do desenho (≈2,1): pular por cima dela
+        /// tinha uma janela de ~5 frames. Com o portal ativo, a colisão passa a seguir o desenho.
+        /// </summary>
+        const float CardWidthFraction = .7f, CardTopMargin = .35f;
+
+        static void FitCardToArt(WorkCard card)
+        {
+            var box = card.GetComponent<BoxCollider2D>();
+            var art = card.GetComponentInChildren<SpriteRenderer>();
+            if (box == null || art == null || art.sprite == null) return;
+            // Miolo do desenho: 70% da largura e sem o topo. Medido no Play, a janela de pulo
+            // passou de ~6 frames para algo jogável.
+            float bottom = box.bounds.min.y;
+            float top = Mathf.Min(box.bounds.max.y, art.bounds.max.y) - CardTopMargin;
+            float scaleX = Mathf.Max(.0001f, Mathf.Abs(card.transform.lossyScale.x));
+            float scaleY = Mathf.Max(.0001f, Mathf.Abs(card.transform.lossyScale.y));
+            box.size = new Vector2(art.bounds.size.x * CardWidthFraction / scaleX, (top - bottom) / scaleY);
+            box.offset = new Vector2((art.bounds.center.x - card.transform.position.x) / scaleX,
+                ((bottom + top) / 2f - card.transform.position.y) / scaleY);
+        }
 
         /// <summary>Chamado pela carteira de trabalho quando o jogador a alcança.</summary>
         public void ReachWorkCard()
@@ -63,10 +108,19 @@ namespace TrueDevLife.Level
             StartCoroutine(FinishRun(reachedMessage, badEndingScene));
         }
 
+        /// <summary>Chamado pelo portal da fazenda quando o jogador entra nele.</summary>
+        public void EnterFarmPortal()
+        {
+            if (!race.EnterFarmPortal()) return;
+
+            if (timer != null) timer.Stop();
+            StartCoroutine(FinishRun(farmMessage, goodEndingScene));
+        }
+
+        // Nem carteira nem portal: não há final, a corrida recomeça.
         void OnTimeUp()
         {
-            if (!race.RunOutOfTime()) return;
-            StartCoroutine(FinishRun(timeUpMessage, goodEndingScene));
+            if (race.RunOutOfTime()) LevelFlow.RestartLevel(RestartReason.Undecided);
         }
 
         IEnumerator FinishRun(string message, string endingScene)
@@ -80,7 +134,7 @@ namespace TrueDevLife.Level
 
         IEnumerator ShowStartMessage()
         {
-            ShowMessage(startMessage);
+            ShowMessage(FarmPortalOpen ? startMessage + "\n" + portalHint : startMessage);
             yield return new WaitForSeconds(startMessageDuration);
             if (!race.IsDecided) ShowMessage("");
         }
@@ -111,6 +165,7 @@ namespace TrueDevLife.Level
 
             messageLabel = new GameObject("Message").AddComponent<TextMeshProUGUI>();
             messageLabel.transform.SetParent(canvas.transform, false);
+            messageLabel.font = TrueDevLife.UI.ReadableFont.Asset;
             messageLabel.fontSize = 48;
             messageLabel.alignment = TextAlignmentOptions.Center;
             messageLabel.color = Color.white;

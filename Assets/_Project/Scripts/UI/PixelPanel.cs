@@ -5,6 +5,11 @@ using UnityEngine.UI;
 namespace TrueDevLife.UI
 {
     /// <summary>Painel chanfrado desenhado em malha, nítido em qualquer resolução.</summary>
+    /// <remarks>
+    /// Sem o CanvasRenderer, o GraphicRaycaster lança exceção ao testar o painel e o mouse
+    /// para de funcionar em todos os menus (a classe Graphic desta versão do UGUI não o exige).
+    /// </remarks>
+    [RequireComponent(typeof(CanvasRenderer))]
     public sealed class PixelPanel : MaskableGraphic
     {
         Color? customFill;

@@ -92,7 +92,7 @@ namespace TrueDevLife.Enemies
 
             var death = other.GetComponentInParent<PlayerDeath>();
             if (death != null)
-                death.Kill();
+                death.Kill(TrueDevLife.Core.DeathCause.SyntaxBug);
         }
 
         void Defeat(Rigidbody2D playerBody)

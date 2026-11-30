@@ -16,15 +16,23 @@ namespace TrueDevLife.Tests
         }
 
         [Test]
-        public void TimeUpFirst_IsGoodEnding()
+        public void FarmPortalFirst_IsGoodEnding()
         {
             var race = new FinalRunRace();
-            Assert.IsTrue(race.RunOutOfTime());
+            Assert.IsTrue(race.EnterFarmPortal());
             Assert.AreEqual(Ending.Good, race.Result);
         }
 
         [Test]
-        public void TimeUpAfterReachingCard_DoesNotChangeEnding()
+        public void TimeUpWithoutDestination_RestartsWithoutEnding()
+        {
+            var race = new FinalRunRace();
+            Assert.IsTrue(race.RunOutOfTime());
+            Assert.AreEqual(Ending.None, race.Result);
+        }
+
+        [Test]
+        public void TimeUpAfterReachingCard_DoesNotRestart()
         {
             var race = new FinalRunRace();
             race.ReachWorkCard();
@@ -33,13 +41,19 @@ namespace TrueDevLife.Tests
         }
 
         [Test]
-        public void ReachingCardAfterTimeUp_DoesNotChangeEnding()
+        public void PortalAfterReachingCard_DoesNotChangeEnding()
         {
             var race = new FinalRunRace();
-            race.RunOutOfTime();
-            Assert.IsFalse(race.ReachWorkCard());
-            Assert.AreEqual(Ending.Good, race.Result);
+            race.ReachWorkCard();
+            Assert.IsFalse(race.EnterFarmPortal());
+            Assert.AreEqual(Ending.Bad, race.Result);
         }
+
+        [TestCase(5, 5, true)]
+        [TestCase(4, 5, false)]
+        [TestCase(0, 5, false)]
+        public void FarmPortalNeedsAllSeeds(int found, int total, bool unlocked) =>
+            Assert.AreEqual(unlocked, FinalRunRace.FarmPortalUnlocked(found, total));
 
         [Test]
         public void NewRace_IsUndecided()
