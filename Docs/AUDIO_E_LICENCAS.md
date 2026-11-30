@@ -47,6 +47,8 @@ O ambiente toca somente em Level1 e Story_Prologo. Os efeitos obedecem ao slider
 
 ## Tipografia e arte existente
 
+A fonte do jogo é a **Press Start 2P** (The Press Start 2P Project Authors / CodeMan38, nome reservado "Press Start 2P"), SIL Open Font License 1.1, obtida no repositório do Google Fonts. Fica em `Assets/_Project/Resources/Fonts/PressStart2P.ttf`; a licença está em `Docs/Licenses/PressStart2P_OFL.txt`. A Inter (`Resources/Fonts/Inter-Regular.otf`, OFL 1.1) continua como fonte reserva para caracteres que a Press Start 2P não tem. A escala e a entrelinha da fonte são ajustadas em `ReadableFont.cs`.
+
 Liberation Sans já acompanhava o projeto em `Assets/TextMesh Pro/Fonts`. A licença SIL Open Font License 1.1 recebida foi mantida no mesmo diretório. As molduras, indicadores e fundo geométrico dos menus são construídos em UGUI. Artes, sprites, prefabs e cenários recebidos não foram substituídos; a autoria específica desses recursos não foi inventada nos créditos.
 
 ## Trocar uma faixa posteriormente

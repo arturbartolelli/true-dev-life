@@ -71,6 +71,7 @@ namespace TrueDevLife.UI
 
             label = new GameObject("Texto").AddComponent<TextMeshProUGUI>();
             label.transform.SetParent(panel.transform, false);
+            label.font = ReadableFont.Asset;
             label.fontSize = 30;
             label.color = Color.white;
             label.alignment = TextAlignmentOptions.Center;

@@ -170,8 +170,9 @@ namespace TrueDevLife.Narrative
                 continueArrow.rectTransform.anchoredPosition = new Vector2(-34f, 26f + 5f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 5f)));
 
             // unscaledDeltaTime: o texto continua aparecendo mesmo se algo deixar o Time.timeScale em 0.
+            // Limitado a 0,1 s: um travamento (carregar cena, gerar fonte) não revela a fala inteira de uma vez.
             int revealed = GameSettings.InstantText ? 0 :
-                typewriter.Tick(Time.unscaledDeltaTime, charactersPerSecond * TextSpeedMultiplier);
+                typewriter.Tick(Mathf.Min(Time.unscaledDeltaTime, .1f), charactersPerSecond * TextSpeedMultiplier);
             if (revealed > 0)
             {
                 RefreshText();
