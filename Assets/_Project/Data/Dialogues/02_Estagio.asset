@@ -15,7 +15,16 @@ MonoBehaviour:
   lines:
   - speaker: {fileID: 11400000, guid: d4cb2f44bf216e1448c56fccc7cde460, type: 2}
     text: "Voc\xEA sobreviveu ao laborat\xF3rio. Parab\xE9ns. Agora vai pro est\xE1gio: mesma coisa, s\xF3 que com mais responsabilidade e menos gl\xF3ria."
+    backdrop: {fileID: 0}
   - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
     text: "J\xE1 era esperado."
+    backdrop: {fileID: 0}
   - speaker: {fileID: 11400000, guid: d4cb2f44bf216e1448c56fccc7cde460, type: 2}
     text: "\xD3timo mindset. Vai l\xE1, estagi\xE1rio. O mercado te espera de bra\xE7os abertos... e de prazo apertado."
+    backdrop: {fileID: 0}
+  - speaker: {fileID: 11400000, guid: fcbe3c61a8b84d2459a43cfd3878be5f, type: 2}
+    text: "Opa... eu ganhei um rosto? E o ch\xE3o agora tem textura!"
+    backdrop: {fileID: 0}
+  - speaker: {fileID: 11400000, guid: d4cb2f44bf216e1448c56fccc7cde460, type: 2}
+    text: "Voc\xEA aprendeu um pouco, o mundo melhorou um pouco. Os bugs ainda s\xE3o quadrados, mas n\xE3o se acostuma: eles tamb\xE9m estudam."
+    backdrop: {fileID: 0}

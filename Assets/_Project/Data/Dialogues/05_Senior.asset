@@ -15,9 +15,19 @@ MonoBehaviour:
   lines:
   - speaker: {fileID: 11400000, guid: ef5020d40edb70549b3742138fc6664e, type: 2}
     text: "S\xEAnior! Agora voc\xEA ganha mais atribui\xE7\xF5es, mais reuni\xF5es e... um pastel com caldo de cana."
+    backdrop: {fileID: 0}
   - speaker: {fileID: 11400000, guid: ac63b2375b124cef89d67f210aa81dd6, type: 2}
     text: "\xC9 o \xE1pice da carreira?"
+    backdrop: {fileID: 0}
   - speaker: {fileID: 11400000, guid: ef5020d40edb70549b3742138fc6664e, type: 2}
     text: No Brasil? Basicamente. Come antes que esfrie.
+    backdrop: {fileID: 0}
   - speaker: {fileID: 11400000, guid: ac63b2375b124cef89d67f210aa81dd6, type: 2}
     text: "Pelo menos o pastel \xE9 de verdade."
+    backdrop: {fileID: 0}
+  - speaker: {fileID: 11400000, guid: ef5020d40edb70549b3742138fc6664e, type: 2}
+    text: "E olha em volta: resolu\xE7\xE3o m\xE1xima. S\xEAnior n\xE3o v\xEA pixel quebrado."
+    backdrop: {fileID: 0}
+  - speaker: {fileID: 11400000, guid: ac63b2375b124cef89d67f210aa81dd6, type: 2}
+    text: "S\xF3 v\xEA o deploy de sexta-feira."
+    backdrop: {fileID: 0}
