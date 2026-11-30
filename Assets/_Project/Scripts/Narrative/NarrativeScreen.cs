@@ -23,6 +23,7 @@ namespace TrueDevLife.Narrative
 
         RectTransform viewport;
         Image artwork;
+        Image fill;
         DialogueBox box;
         bool finished;
 
@@ -42,6 +43,13 @@ namespace TrueDevLife.Narrative
             viewport.anchorMax = Vector2.one;
             viewport.offsetMin = viewport.offsetMax = Vector2.zero;
             viewport.gameObject.AddComponent<RectMask2D>();
+
+            // Cópia escurecida do cenário, esticada atrás: preenche as sobras quando a tela
+            // tem outra proporção que a imagem, sem faixas pretas.
+            fill = new GameObject("Preenchimento").AddComponent<Image>();
+            fill.transform.SetParent(viewport, false);
+            fill.raycastTarget = false;
+            fill.color = new Color(.28f, .3f, .38f);
 
             artwork = new GameObject("Imagem").AddComponent<Image>();
             artwork.transform.SetParent(viewport, false);
@@ -72,8 +80,8 @@ namespace TrueDevLife.Narrative
 
         void ShowBackdrop(Sprite sprite)
         {
-            artwork.sprite = sprite;
-            artwork.enabled = sprite != null;
+            artwork.sprite = fill.sprite = sprite;
+            artwork.enabled = fill.enabled = sprite != null;
             FitArtwork();
         }
 
@@ -82,13 +90,18 @@ namespace TrueDevLife.Narrative
             if (artwork == null || artwork.sprite == null) return;
             Vector2 area = viewport.rect.size;
             Vector2 size = artwork.sprite.rect.size;
-            // Cobre a largura toda e pelo menos 72% da altura, preso no topo: os rostos nunca são cortados,
-            // e a parte de baixo da imagem fica atrás da caixa de diálogo.
-            float scale = Mathf.Max(area.x / size.x, area.y * .72f / size.y);
-            var rect = artwork.rectTransform;
+            // A imagem aparece inteira (sem zoom nem corte), centralizada na horizontal e presa no topo;
+            // a parte de baixo fica atrás da caixa de diálogo.
+            Place(artwork.rectTransform, size * Mathf.Min(area.x / size.x, area.y / size.y));
+            // O preenchimento cobre a tela toda (pode cortar), só para não sobrar preto nas laterais.
+            Place(fill.rectTransform, size * Mathf.Max(area.x / size.x, area.y / size.y));
+        }
+
+        static void Place(RectTransform rect, Vector2 size)
+        {
             rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, 1f);
             rect.anchoredPosition = Vector2.zero;
-            rect.sizeDelta = size * scale;
+            rect.sizeDelta = size;
         }
 
         void OnFinished()

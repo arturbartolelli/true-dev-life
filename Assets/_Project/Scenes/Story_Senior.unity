@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24fd39e216565b741ba646cdda42bd46, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TrueDevLife::TrueDevLife.Narrative.NarrativeScreen
-  backdrop: {fileID: 21300000, guid: a359462674fb436da089a484120ffd33, type: 3}
+  backdrop: {fileID: 21300000, guid: 7fb2f82bcf214c0398de59dcd97eda24, type: 3}
   dialogue: {fileID: 11400000, guid: b8d295895f986574ba834911646a1008, type: 2}
   nextScene: 
   beep: {fileID: 0}
